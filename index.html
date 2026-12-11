@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cours de bourse</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cours">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1416" media="(prefers-color-scheme: dark)">
+<script>try{const t=JSON.parse(localStorage.getItem('cb.theme'));if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#5c636b,#8f9b9d);--rule:light-dark(#e3e6e8,#22302f);--field:light-dark(#f4f6f6,#162124);--up:light-dark(#0a7a3d,#3fcf7f);--down:light-dark(#b42318,#ff6b5e);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 24px 32px}
+header{display:flex;align-items:center;height:44px;margin:0 -13px 16px 0}
+h1{flex:1;margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}
+h2{margin:32px 0 4px;font-size:16px;font-weight:600}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;min-height:44px;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ico{width:44px;display:grid;place-items:center;color:var(--mute)}.ico.back{margin-left:-13px;color:var(--ink)}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:0;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+thead th{padding:8px 0;font-weight:400;color:var(--mute)}
+th:first-child{width:36%;text-align:left}
+.up{color:var(--up)}.down{color:var(--down)}
+.val{display:flex;align-items:center;gap:8px;width:100%;min-height:60px;text-align:left}
+.val i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--c,var(--rule))}
+.val b,.val small{display:block;overflow:hidden;text-overflow:ellipsis}.val b{font-weight:600}.val small{font-size:12px;color:var(--mute);font-weight:400}
+tr.off{opacity:.45}tr.off i{background:var(--rule)}
+.plot{position:relative;margin-top:20px}.plot svg{display:block;width:100%;height:260px;touch-action:pan-y}
+.plot text{font-size:12px;fill:var(--mute);font-variant-numeric:tabular-nums}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:13px;white-space:nowrap}
+.tip div{display:flex;align-items:center;gap:8px}.tip i{width:12px;height:3px;background:var(--c)}.tip b{min-width:60px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.tip span{color:var(--mute)}
+.msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;pointer-events:none}
+.slide{display:flex;align-items:center;gap:14px;height:44px;margin-top:8px;font-size:14px;color:var(--mute)}
+.slide input{flex:1;accent-color:var(--ink)}.slide output{width:56px;text-align:right;color:var(--ink)}
+.stat{margin:12px 0 0;font-size:12px;color:var(--mute)}.stat.err{color:var(--down)}
+.field{display:block;font-size:14px;color:var(--mute)}
+.field input{display:block;width:100%;height:48px;margin-top:8px;padding:0 14px;border:0;border-radius:10px;background:var(--field);color:var(--ink);font-size:16px}
+.line{display:flex;gap:8px;align-items:flex-end}.line .field{flex:1}
+.main{height:48px;padding:0 18px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600}
+form{margin:0 0 20px}.hint{margin:8px 0 0;font-size:13px;color:var(--mute)}.hint a{color:inherit}
+.found .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.found button{padding:0 12px;border-radius:10px;background:var(--field);color:var(--ink)}
+.list div.it{display:flex;align-items:center;min-height:60px;border-bottom:1px solid var(--rule)}.list span{flex:1}.list small{display:block;font-size:12px;color:var(--mute)}
+.list button{width:44px;margin-right:-13px;font-size:18px;color:var(--mute)}
+.link{font-size:14px;color:var(--mute);text-decoration:underline}
+</style>
+</head>
+<body>
+<main id="home">
+  <header><h1>Cours</h1><button type="button" class="ico" data-theme-btn aria-label="Changer de mode clair ou sombre"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button><button type="button" class="ico" id="open" aria-label="Réglages"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 6h7M13 6h3M2 12h3M9 12h7"/><circle cx="11" cy="6" r="2"/><circle cx="7" cy="12" r="2"/></svg></button></header>
+  <table><thead><tr><th scope="col">Prix € · var. %</th><th scope="col">1 m</th><th scope="col">3 m</th><th scope="col">6 m</th><th scope="col">1 an</th></tr></thead><tbody id="tb"></tbody></table>
+  <div class="plot" id="plot"><svg id="svg" tabindex="0" role="img" aria-label="Évolution en %"></svg><div class="tip" id="tip" hidden></div><div class="msg" id="msg" hidden></div></div>
+  <label class="slide">Durée<input id="months" type="range" min="1" max="12" step="1"><output id="mout"></output></label>
+  <p class="stat" id="hstat" role="status"></p>
+</main>
+
+<main id="settings" hidden>
+  <header><button type="button" class="ico back" id="back" aria-label="Retour"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3 5 9l6 6"/></svg></button><h1>Réglages</h1><button type="button" class="ico" data-theme-btn aria-label="Changer de mode clair ou sombre"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button></header>
+  <form id="keyForm"><label class="field">Adresse du relais<input id="relay" type="url" placeholder="https://….workers.dev" autocomplete="off" autocapitalize="off"></label>
+    <div class="line" style="margin-top:12px"><label class="field">Code d'accès<input id="code" type="password" placeholder="Votre code" autocomplete="off"></label><button class="main">Enregistrer</button></div>
+    <p class="hint">Enregistrés seulement sur cet appareil. Cours fournis par EODHD.</p></form>
+  <form id="addForm"><div class="line"><label class="field">Ajouter une valeur<input id="sym" placeholder="Code ISIN ou symbole" autocapitalize="characters" autocomplete="off"></label><button class="main">Ajouter</button></div>
+    <div class="hint found" id="found" role="status" hidden></div></form>
+  <h2>Valeurs suivies</h2>
+  <div class="list" id="list"></div>
+  <button type="button" class="link" id="reset">Revenir à la liste par défaut</button>
+  <p class="hint">Cours de clôture ajustés, dividendes compris. Les valeurs cotées dans une autre devise sont converties en euros au taux du jour : leurs variations incluent l'effet de change.</p>
+  <p class="hint">Les indices sont suivis via des ETF cotés à Francfort (Xetra), en euros : le prix est celui de l'ETF, pas le niveau de l'indice. Données à titre indicatif.</p>
+</main>
+
+<script>
+{
+// Indices suivis via des ETF européens cotés en euros sur Xetra
+const NAMES={'SXR8.XETRA':'S&P 500','LYP6.XETRA':'STOXX Europe 600','SXRT.XETRA':'EURO STOXX 50','SXRV.XETRA':'NASDAQ 100'};
+const ISINS={'SXR8.XETRA':'IE00B5BMR087','LYP6.XETRA':'LU0908500753','SXRT.XETRA':'IE00B53L3W79','SXRV.XETRA':'IE00B53SZB19'};
+const DEF=Object.keys(NAMES);
+const SHORT={'SXR8.XETRA':'S&P 500','LYP6.XETRA':'STOXX 600','SXRT.XETRA':'EURO STOXX','SXRV.XETRA':'NASDAQ 100'};const PERIODS=[1,3,6,12],DAY=864e5,FRESH=20*36e5,SYMS_KEY='cb.syms.eodhd';
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+let syms=store.get(SYMS_KEY,[...DEF]), meta=store.get('cb.meta.eodhd',{}), relay=store.get('cb.relay',''), code=store.get('cb.code','');
+let hist=store.get('cb.hist.eodhd',{}); // sym -> {at, cur, b:[[jour UTC, clôture]]}, dans la devise d'origine
+let fx=store.get('cb.fx.eodhd',{});            // devise -> {at, b:[[jour UTC, unités de devise pour 1 €]]}
+let eur={};                              // sym -> clôtures converties en euros
+let off=new Set(store.get('cb.off',[])), months=store.get('cb.months',12), hgen=0, slots={};
+const nameOf=s=>NAMES[s]||meta[s]?.n||s, isinOf=s=>ISINS[s]||meta[s]?.isin||'';
+const label=s=>SHORT[s]||s.split('.')[0];
+const fmt=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:n<1?6:2});
+const dfmt=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const pct=(v,n=2)=>v==null||isNaN(v)?'—':(v>0?'+':'')+v.toLocaleString('fr-FR',{minimumFractionDigits:n,maximumFractionDigits:n});
+$('relay').value=relay;$('code').value=code;
+
+/* ---- Apparence et navigation ---- */
+document.querySelectorAll('[data-theme-btn]').forEach(b=>b.onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  r.dataset.theme=dark?'light':'dark';store.set('cb.theme',r.dataset.theme)});
+function view(v){$('settings').hidden=v!=='reglages';$('home').hidden=v==='reglages';scrollTo(0,0);if(v!=='reglages')draw()}
+function go(v){try{history.pushState(null,'','#'+v)}catch{}view(v)}
+addEventListener('popstate',()=>view(location.hash.slice(1)));
+$('open').onclick=()=>go('reglages');$('back').onclick=()=>go('');
+
+/* ---- Conversion en euros ---- */
+// Livre sterling cotée en pence : GBp vaut 1/100 de GBP
+const base=c=>c==='GBp'||c==='GBX'?'GBP':c, unit=c=>base(c)!==c?100:1;
+function convert(){
+  eur={};
+  for(const s of syms){const h=hist[s];if(!h)continue;
+    if(!h.cur||h.cur==='EUR'){eur[s]=h.b;continue} // h.cur vide : taux de change, sans conversion
+    const r=fx[base(h.cur)]?.b;if(!r)continue;
+    let i=-1;eur[s]=h.b.map(([t,p])=>{while(i+1<r.length&&r[i+1][0]<=t)i++;return i<0?null:[t,p/unit(h.cur)/r[i][1]]}).filter(Boolean)}
+}
+const series=s=>eur[s]||[];
+
+/* ---- Variations ---- */
+function minusMonths(t,m){const d=new Date(t),day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-m);
+  d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()));return +d}
+// Fin de période commune à tous les cours, pour que tableau et graphique concordent
+const endDate=()=>Math.max(0,...syms.map(series).filter(p=>p.length).map(p=>p[p.length-1][0]));
+function at(pts,t){let r=null;for(const p of pts){if(p[0]>t)break;r=p}return r}
+const baseAt=(pts,t)=>at(pts,t)||(pts.length&&pts[0][0]-t<=10*DAY?pts[0]:null);
+function change(s,m){const pts=series(s);if(!pts.length)return null;const b=baseAt(pts,minusMonths(endDate(),m));return b?(pts[pts.length-1][1]/b[1]-1)*100:null}
+
+/* ---- Tableau et réglages ---- */
+// Une couleur par cours, conservée tant qu'il reste dans la liste (8 au maximum)
+function assignSlots(){for(const s in slots)if(!syms.includes(s))delete slots[s];
+  syms.forEach(s=>{if(slots[s])return;const used=new Set(Object.values(slots));for(let i=1;i<=8;i++)if(!used.has(i)){slots[s]=i;break}})}
+const col=s=>`var(--s${slots[s]})`;
+function render(){
+  convert();assignSlots();
+  const T=$('tb'),focus=document.activeElement?.dataset?.l;T.textContent='';
+  syms.forEach(s=>{
+    const r=mk('tr',off.has(s)||!slots[s]?'off':''),th=mk('th'),b=mk('button','val'),i=mk('i'),n=mk('span'),pts=series(s);th.scope='row';
+    b.type='button';b.dataset.l=s;b.title=nameOf(s);b.setAttribute('aria-pressed',String(!off.has(s)&&!!slots[s]));
+    if(slots[s])i.style.setProperty('--c',col(s));
+    const native=hist[s]&&!hist[s].cur;
+    n.append(mk('b','',label(s)),mk('small','',pts.length?fmt(pts[pts.length-1][1])+(native?'':' €'):'—'));b.append(i,n);
+    b.onclick=()=>{if(!slots[s])return;off.has(s)?off.delete(s):off.add(s);store.set('cb.off',[...off]);render()};
+    th.append(b);r.append(th);
+    PERIODS.forEach(m=>{const v=change(s,m);r.append(mk('td',v==null?'':v>=0?'up':'down',pct(v,1)))});
+    T.append(r);if(focus===s)b.focus();
+  });
+  const L=$('list');L.textContent='';
+  syms.forEach(s=>{const d=mk('div','it'),n=mk('span','',nameOf(s)),x=mk('button','','×');n.append(mk('small','',[s,isinOf(s)].filter(Boolean).join(' · ')));
+    x.type='button';x.setAttribute('aria-label','Retirer '+nameOf(s));x.dataset.rm=s;x.onclick=()=>{syms=syms.filter(q=>q!==s);store.set(SYMS_KEY,syms);render()};d.append(n,x);L.append(d)});
+  draw();
+}
+const setH=(cls,txt)=>{$('hstat').className='stat '+cls;$('hstat').textContent=txt};
+const okStat=()=>{const e=endDate();setH('',e?`Clôture du ${dfmt(e)}`:'')};
+
+/* ---- Chargement EODHD, via le relais ---- */
+const isFresh=o=>o&&Date.now()-o.at<FRESH;
+const failed={}; // évite de redemander sans cesse une valeur indisponible (20 appels par jour)
+async function api(path){
+  let r;
+  try{r=await fetch(relay+path,{headers:{Authorization:'Bearer '+code}})}catch{throw Error('Relais injoignable : vérifiez son adresse dans les réglages.')}
+  if(r.ok)return r.json();
+  const e=Error({401:'Code d\'accès refusé : vérifiez-le dans les réglages.',429:'Limite de 20 appels par jour atteinte, réessayez demain.',500:'Relais incomplet : ses deux secrets ne sont pas créés.',502:'Clé EODHD refusée : vérifiez-la dans le relais.',503:'EODHD est momentanément indisponible.'}[r.status]||'Valeur indisponible.');
+  e.one=r.status===404||r.status===400;throw e; // e.one : problème limité à cette valeur
+}
+const getBars=async s=>{const b=(await api('/eod?s='+encodeURIComponent(s))).map(([d,p])=>[Date.parse(d),p]).sort((a,b)=>a[0]-b[0]);
+  if(!b.length){const e=Error('vide');e.one=true;throw e}return b};
+const curOf=s=>s.endsWith('.FOREX')?'':meta[s]?.cur||'EUR';
+async function loadHist(){
+  if(!relay||!code){setH('','Renseignez votre relais dans les réglages.');return}
+  const gen=++hgen,bad=[];
+  const stale=[...syms].filter(s=>!isFresh(hist[s]));
+  const curs=[...new Set(syms.map(curOf).filter(Boolean).map(base))].filter(c=>c!=='EUR'&&!isFresh(fx[c]));
+  const todo=[...curs.map(c=>({c,req:`EUR${c}.FOREX`})),...stale.map(s=>({s,req:s}))];
+  if(todo.length)setH('','Chargement…');
+  for(const q of todo){
+    const name=q.c?'taux EUR/'+q.c:label(q.s);
+    if(Date.now()-(failed[q.req]||0)<FRESH){bad.push(name);continue}
+    try{
+      const b=await getBars(q.req);
+      if(q.c)fx[q.c]={at:Date.now(),b};else hist[q.s]={at:Date.now(),cur:curOf(q.s),b};
+      store.set('cb.hist.eodhd',Object.fromEntries(syms.filter(s=>hist[s]).map(s=>[s,hist[s]])));store.set('cb.fx.eodhd',fx);render();
+    }catch(e){if(e.one){failed[q.req]=Date.now();bad.push(name)}else{if(gen===hgen)setH('err',e.message);return}}
+    if(gen!==hgen)return;
+  }
+  if(bad.length)setH('err','Indisponible : '+bad.join(', '));else okStat();
+}
+/* ---- Graphique ---- */
+let hover=null,geo=null;
+function el(n,a,txt){const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+function draw(){
+  const svg=$('svg'),W=svg.clientWidth,H=svg.clientHeight;svg.textContent='';geo=null;
+  $('mout').textContent=months===12?'1 an':months+' mois';$('months').value=months;
+  const end=endDate(),start=minusMonths(end,months);
+  const lines=syms.filter(s=>slots[s]&&!off.has(s)).map(s=>{const pts=series(s),b=baseAt(pts,start);
+    return b&&{s,v:[[start,0],...pts.filter(p=>p[0]>start).map(p=>[p[0],(p[1]/b[1]-1)*100])]}}).filter(Boolean);
+  const msg=$('msg');msg.hidden=!!lines.length;
+  if(!lines.length){msg.textContent=!end?(relay&&code?'En attente des cours…':''):syms.some(s=>slots[s]&&!off.has(s))?'Pas d\'historique pour les cours choisis.':'Touchez un cours pour l\'afficher.';$('tip').hidden=true;hover=null;return}
+  if(!W)return;
+  svg.setAttribute('aria-label',`Variation en % depuis le ${dfmt(start)} : `+lines.map(l=>label(l.s)+' '+pct(l.v[l.v.length-1][1])+' %').join(', '));
+  const R=6,LX=46,T=8,B=26;
+  const all=lines.flatMap(l=>l.v.map(p=>p[1])),lo=Math.min(...all),hi=Math.max(...all),raw=((hi-lo)||1)/4,mag=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(k=>k*mag).find(k=>k>=raw);
+  const y0=Math.floor(lo/st)*st,y1=Math.max(Math.ceil(hi/st)*st,y0+st),x=t=>LX+(t-start)/(end-start)*(W-LX-R),y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+  for(let k=0;k<=Math.round((y1-y0)/st);k++){const v=y0+k*st,z=Math.abs(v)<st/1e6;
+    svg.append(el('line',{x1:LX,x2:W-R,y1:y(v),y2:y(v),stroke:z?'var(--mute)':'var(--rule)'}),
+      el('text',{x:LX-8,y:y(v)+4,'text-anchor':'end'},(z?'0':(v>0?'+':'')+v.toLocaleString('fr-FR',{maximumFractionDigits:2}))+' %'))}
+  const ticks=[];
+  if(months<=2)for(let t=end;t>=start;t-=7*DAY)ticks.unshift(t);
+  else{const d=new Date(start);for(let k=1;;k++){const t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+k,1);if(t>end)break;ticks.push(t)}}
+  const every=Math.max(1,Math.ceil(ticks.length*64/(W-LX-R)));
+  ticks.forEach((t,i)=>{if(i%every)return;const X=x(t);svg.append(el('text',{x:Math.min(X,W),y:H-6,'text-anchor':X>W-28?'end':X<LX+20?'start':'middle'},new Date(t).toLocaleDateString('fr-FR',months<=2?{day:'numeric',month:'short',timeZone:'UTC'}:{month:'short',year:'2-digit',timeZone:'UTC'})))});
+  lines.forEach(l=>svg.append(el('path',{d:l.v.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join(''),fill:'none',style:`stroke:${col(l.s)}`,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'})));
+  const layer=el('g',{});svg.append(layer);
+  geo={lines,x,y,W,H,T,B,layer,dates:[...new Set(lines.flatMap(l=>l.v.map(p=>p[0])))].sort((a,b)=>a-b)};
+  if(hover!=null)showTip(hover);
+}
+function showTip(t){
+  const g=geo,tip=$('tip');if(!g)return;
+  t=g.dates.reduce((a,b)=>Math.abs(b-t)<Math.abs(a-t)?b:a);hover=t;
+  g.layer.textContent='';tip.textContent='';
+  g.layer.append(el('line',{x1:g.x(t),x2:g.x(t),y1:g.T,y2:g.H-g.B,stroke:'var(--mute)'}));
+  tip.append(mk('span','',dfmt(t)));
+  g.lines.map(l=>[l.s,at(l.v,t)]).filter(q=>q[1]).sort((a,b)=>b[1][1]-a[1][1]).forEach(([s,p])=>{
+    g.layer.append(el('circle',{cx:g.x(t),cy:g.y(p[1]),r:4,style:`fill:${col(s)};stroke:var(--bg)`,'stroke-width':2}));
+    const d=mk('div'),i=mk('i');i.style.setProperty('--c',col(s));d.append(i,mk('b','',pct(p[1])+' %'),mk('span','',label(s)));tip.append(d)});
+  tip.hidden=false;const X=g.x(t),w=tip.offsetWidth;tip.style.left=Math.max(0,X+14+w>g.W?X-14-w:X+14)+'px';
+}
+function hideTip(){hover=null;$('tip').hidden=true;if(geo)geo.layer.textContent=''}
+const point=e=>{if(!geo)return;const px=e.clientX-$('svg').getBoundingClientRect().left,a=geo.dates[0],z=geo.dates[geo.dates.length-1];
+  showTip(a+(px-geo.x(a))/(geo.x(z)-geo.x(a))*(z-a))};
+['pointerdown','pointermove'].forEach(n=>$('svg').addEventListener(n,point));
+['pointerleave','pointercancel','blur'].forEach(n=>$('svg').addEventListener(n,hideTip));
+$('svg').addEventListener('keydown',e=>{if(!geo||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();
+  const D=geo.dates;showTip(hover==null?D[D.length-1]:D[Math.max(0,Math.min(D.length-1,D.indexOf(hover)+(e.key==='ArrowLeft'?-1:1)))])});
+$('months').addEventListener('input',e=>{months=+e.target.value;store.set('cb.months',months);hideTip();draw()});
+
+/* ---- Ajout et recherche par code ISIN ---- */
+function addSym(s){if(syms.includes(s))return false;syms.push(s);store.set(SYMS_KEY,syms);render();loadHist();return true}
+const isIsin=s=>/^[A-Z]{2}[A-Z0-9]{9}\d$/.test(s);
+// Clé de contrôle (algorithme de Luhn, lettres converties en A=10 … Z=35)
+function isinOk(s){let sum=0;[...[...s].map(c=>parseInt(c,36)).join('')].reverse().forEach((c,i)=>{let n=+c;if(i%2){n*=2;if(n>9)n-=9}sum+=n});return sum%10===0}
+function found(txt,choices=[]){
+  const F=$('found');F.hidden=!txt;F.textContent=txt;if(!choices.length)return;
+  const R=document.createElement('div');R.className='row';
+  choices.forEach(([t,fn])=>{const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent=t;b.onclick=fn;R.append(b)});F.append(R);
+}
+let findGen=0;
+// Cotation retenue : la principale si elle est en euros ou américaine, sinon une grande place en euros
+const PLACES=['XETRA','PA','AS','MI','BR','MC','LS','VI','HE','IR','F'];
+function best(list){
+  const main=list.find(q=>q.principal);
+  if(main&&(main.devise==='EUR'||main.place==='US'))return main;
+  const rank=q=>{const i=PLACES.indexOf(q.place);return i<0?99:i};
+  return list.filter(q=>q.devise==='EUR').sort((a,b)=>rank(a)-rank(b))[0]||main||list[0];
+}
+async function find(q){
+  const gen=++findGen,isin=isIsin(q);
+  if(isin&&!isinOk(q)){found(`${q} n'est pas un code ISIN valide : vérifiez la saisie.`);return}
+  const have=syms.find(s=>isin?isinOf(s)===q:s===q);
+  if(have){found(`${nameOf(have)} est déjà dans la liste.`);$('sym').value='';return}
+  if(!relay||!code){found('Renseignez d\'abord votre relais ci-dessus.');return}
+  found('Recherche de '+q+'…');
+  let list;
+  try{list=await api('/search?q='+encodeURIComponent(isin?q:q.split('.')[0]))}catch(e){if(gen===findGen)found(e.message);return}
+  if(gen!==findGen)return;
+  list=list.filter(x=>isin?x.isin===q:[x.code,x.code+'.'+x.place].includes(q));
+  if(!list.length){found(`Aucune valeur trouvée pour ${q}.`);return}
+  const x=best(list),s=x.code+'.'+x.place;
+  if(!NAMES[s]){meta[s]={n:x.nom,isin:x.isin||'',cur:x.devise};store.set('cb.meta.eodhd',meta)}
+  const added=addSym(s);$('sym').value='';
+  found(`${nameOf(s)} (${s}) ${added?'ajouté':'est déjà dans la liste'}.`);
+}
+$('addForm').addEventListener('submit',e=>{e.preventDefault();const q=$('sym').value.trim().toUpperCase(),c=q.replace(/[\s-]/g,'');
+  if(q)find(isIsin(c)?c:q)});
+$('keyForm').addEventListener('submit',e=>{e.preventDefault();
+  let u;try{u=new URL($('relay').value.trim())}catch{}
+  if(u?.protocol!=='https:'){$('relay').setCustomValidity('Adresse en https attendue.');$('relay').reportValidity();return}
+  relay=u.origin;code=$('code').value.trim();$('relay').value=relay;store.set('cb.relay',relay);store.set('cb.code',code);
+  for(const k in failed)delete failed[k];go('');loadHist()});
+$('relay').addEventListener('input',()=>$('relay').setCustomValidity(''));$('reset').onclick=()=>{syms=[...DEF];store.set(SYMS_KEY,syms);render();loadHist()};
+
+new ResizeObserver(()=>draw()).observe($('plot'));
+render();view(location.hash.slice(1));
+loadHist();setInterval(loadHist,36e5);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
