@@ -38,7 +38,8 @@ th:first-child{width:36%;text-align:left}
 .val{display:flex;align-items:center;gap:8px;width:100%;min-height:60px;text-align:left}
 .val i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--c,var(--rule))}
 .val b,.val small{display:block;overflow:hidden;text-overflow:ellipsis}.val b{font-weight:600}.val small{font-size:12px;color:var(--mute);font-weight:400}
-tr.off{opacity:.45}tr.off i{background:var(--rule)}
+tbody tr{cursor:pointer}tr.off{opacity:.45}tr.off i{background:var(--rule)}tr.hl>*{background:var(--field)}tr.hl b{text-decoration:underline;text-underline-offset:3px}
+.list label{display:flex;align-items:center;gap:6px;min-height:44px;font-size:13px;color:var(--mute)}.list input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
 .plot{position:relative;margin-top:20px}.plot svg{display:block;width:100%;height:260px;touch-action:pan-y}
 .plot text{font-size:12px;fill:var(--mute);font-variant-numeric:tabular-nums}
 .tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:13px;white-space:nowrap}
@@ -95,7 +96,7 @@ let syms=store.get(SYMS_KEY,[...DEF]), meta=store.get('cb.meta.eodhd',{}), relay
 let hist=store.get('cb.hist.eodhd',{}); // sym -> {at, cur, b:[[jour UTC, clôture]]}, dans la devise d'origine
 let fx=store.get('cb.fx.eodhd',{});            // devise -> {at, b:[[jour UTC, unités de devise pour 1 €]]}
 let eur={};                              // sym -> clôtures converties en euros
-let off=new Set(store.get('cb.off',[])), months=store.get('cb.months',12), hgen=0, slots={};
+let off=new Set(store.get('cb.off',[])), hl=store.get('cb.hl',null), months=store.get('cb.months',12), hgen=0, slots={};
 const nameOf=s=>NAMES[s]||meta[s]?.n||s, isinOf=s=>ISINS[s]||meta[s]?.isin||'';
 const label=s=>SHORT[s]||s.split('.')[0];
 const fmt=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:n<1?6:2});
@@ -137,23 +138,27 @@ function change(s,m){const pts=series(s);if(!pts.length)return null;const b=base
 function assignSlots(){for(const s in slots)if(!syms.includes(s))delete slots[s];
   syms.forEach(s=>{if(slots[s])return;const used=new Set(Object.values(slots));for(let i=1;i<=8;i++)if(!used.has(i)){slots[s]=i;break}})}
 const col=s=>`var(--s${slots[s]})`;
+function highlight(s){if(!slots[s])return;hl=hl===s?null:s;off.delete(s);store.set('cb.off',[...off]);store.set('cb.hl',hl);render()}
 function render(){
   convert();assignSlots();
   const T=$('tb'),focus=document.activeElement?.dataset?.l;T.textContent='';
   syms.forEach(s=>{
-    const r=mk('tr',off.has(s)||!slots[s]?'off':''),th=mk('th'),b=mk('button','val'),i=mk('i'),n=mk('span'),pts=series(s);th.scope='row';
-    b.type='button';b.dataset.l=s;b.title=nameOf(s);b.setAttribute('aria-pressed',String(!off.has(s)&&!!slots[s]));
+    const r=mk('tr',(off.has(s)||!slots[s]?'off ':'')+(hl===s?'hl':'')),th=mk('th'),b=mk('button','val'),i=mk('i'),n=mk('span'),pts=series(s);th.scope='row';
+    b.type='button';b.dataset.l=s;b.title=nameOf(s);b.setAttribute('aria-pressed',String(hl===s));b.setAttribute('aria-label',nameOf(s)+' : mettre sa courbe en avant');
     if(slots[s])i.style.setProperty('--c',col(s));
     const native=hist[s]&&!hist[s].cur;
     n.append(mk('b','',label(s)),mk('small','',pts.length?fmt(pts[pts.length-1][1])+(native?'':' €'):'—'));b.append(i,n);
-    b.onclick=()=>{if(!slots[s])return;off.has(s)?off.delete(s):off.add(s);store.set('cb.off',[...off]);render()};
+    b.onclick=e=>{e.stopPropagation();highlight(s)};r.onclick=()=>highlight(s);
     th.append(b);r.append(th);
     PERIODS.forEach(m=>{const v=change(s,m);r.append(mk('td',v==null?'':v>=0?'up':'down',pct(v,1)))});
     T.append(r);if(focus===s)b.focus();
   });
   const L=$('list');L.textContent='';
+  if(hl&&!syms.includes(hl))hl=null;
   syms.forEach(s=>{const d=mk('div','it'),n=mk('span','',nameOf(s)),x=mk('button','','×');n.append(mk('small','',[s,isinOf(s)].filter(Boolean).join(' · ')));
-    x.type='button';x.setAttribute('aria-label','Retirer '+nameOf(s));x.dataset.rm=s;x.onclick=()=>{syms=syms.filter(q=>q!==s);store.set(SYMS_KEY,syms);render()};d.append(n,x);L.append(d)});
+    const c=mk('label'),k=mk('input');k.type='checkbox';k.checked=!off.has(s);k.disabled=!slots[s];c.append(k,'Courbe');
+    k.onchange=()=>{k.checked?off.delete(s):off.add(s);if(!k.checked&&hl===s)hl=null;store.set('cb.off',[...off]);store.set('cb.hl',hl);render()};
+    x.type='button';x.setAttribute('aria-label','Retirer '+nameOf(s));x.dataset.rm=s;x.onclick=()=>{syms=syms.filter(q=>q!==s);store.set(SYMS_KEY,syms);render()};d.append(n,c,x);L.append(d)});
   draw();
 }
 const setH=(cls,txt)=>{$('hstat').className='stat '+cls;$('hstat').textContent=txt};
@@ -201,7 +206,7 @@ function draw(){
   const lines=syms.filter(s=>slots[s]&&!off.has(s)).map(s=>{const pts=series(s),b=baseAt(pts,start);
     return b&&{s,v:[[start,0],...pts.filter(p=>p[0]>start).map(p=>[p[0],(p[1]/b[1]-1)*100])]}}).filter(Boolean);
   const msg=$('msg');msg.hidden=!!lines.length;
-  if(!lines.length){msg.textContent=!end?(relay&&code?'En attente des cours…':''):syms.some(s=>slots[s]&&!off.has(s))?'Pas d\'historique pour les cours choisis.':'Touchez un cours pour l\'afficher.';$('tip').hidden=true;hover=null;return}
+  if(!lines.length){msg.textContent=!end?(relay&&code?'En attente des cours…':''):syms.some(s=>slots[s]&&!off.has(s))?'Pas d\'historique pour les cours choisis.':'Toutes les courbes sont masquées dans les réglages.';$('tip').hidden=true;hover=null;return}
   if(!W)return;
   svg.setAttribute('aria-label',`Variation en % depuis le ${dfmt(start)} : `+lines.map(l=>label(l.s)+' '+pct(l.v[l.v.length-1][1])+' %').join(', '));
   const R=6,LX=46,T=8,B=26;
@@ -215,7 +220,7 @@ function draw(){
   else{const d=new Date(start);for(let k=1;;k++){const t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+k,1);if(t>end)break;ticks.push(t)}}
   const every=Math.max(1,Math.ceil(ticks.length*64/(W-LX-R)));
   ticks.forEach((t,i)=>{if(i%every)return;const X=x(t);svg.append(el('text',{x:Math.min(X,W),y:H-6,'text-anchor':X>W-28?'end':X<LX+20?'start':'middle'},new Date(t).toLocaleDateString('fr-FR',months<=2?{day:'numeric',month:'short',timeZone:'UTC'}:{month:'short',year:'2-digit',timeZone:'UTC'})))});
-  lines.forEach(l=>svg.append(el('path',{d:l.v.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join(''),fill:'none',style:`stroke:${col(l.s)}`,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'})));
+  [...lines].sort((a,b)=>(a.s===hl)-(b.s===hl)).forEach(l=>svg.append(el('path',{d:l.v.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join(''),fill:'none',style:`stroke:${col(l.s)}`,'stroke-width':l.s===hl?3.5:2,'stroke-opacity':hl&&l.s!==hl?.2:1,'stroke-linejoin':'round','stroke-linecap':'round'})));
   const layer=el('g',{});svg.append(layer);
   geo={lines,x,y,W,H,T,B,layer,dates:[...new Set(lines.flatMap(l=>l.v.map(p=>p[0])))].sort((a,b)=>a-b)};
   if(hover!=null)showTip(hover);
