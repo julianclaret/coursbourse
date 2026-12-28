@@ -1,6 +1,6 @@
 // Réseau d'abord, copie locale hors connexion. Seuls les fichiers de l'application
-// sont gardés : jamais les appels Twelve Data, dont l'adresse contient la clé.
-const CACHE = 'cours-bourse-v1';
+// sont gardés : jamais les appels au relais EODHD.
+const CACHE = 'cours-bourse-v2';
 const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => {
   self.skipWaiting();
