@@ -403,7 +403,9 @@ const priceOn=(P,t)=>{const p=at(P,t);return p?p[1]:P.length&&P[0][0]-t<=5*DAY?P
 function build(e){
   const P=ptsOf(e),ops=sortOps(opsOf(e.id)),out={e,P,ops:[],err:null};
   if(!isFav(e))out.err='non suivi';else if(!P.length)out.err='cours pas encore chargé';
-  for(const o of ops){const t=TD(o.d),pr=P.length?priceOn(P,t):null;
+  const lastT=P.length?P[P.length-1][0]:Infinity;
+  // Une opération datée après le dernier cours connu (ex. saisie le jour même) compte à partir de ce dernier cours
+  for(const o of ops){const t=Math.min(TD(o.d),lastT),pr=P.length?priceOn(P,t):null;
     if(!pr){if(!out.err)out.err=`pas de cours au ${fd(o.d)}`;out.ops.push({o,t,parts:null,amt:null});continue}
     const parts=o.m==='parts'?o.v:o.v/pr,amt=o.m==='eur'?o.v:o.v*pr,sg=o.t==='sell'?-1:1;
     out.ops.push({o,t,parts:sg*parts,amt:sg*amt,pr})}
