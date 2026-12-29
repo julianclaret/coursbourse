@@ -352,6 +352,9 @@ let pf=store.get('cb.pf3',null);
 if(!pf||typeof pf!=='object'||!pf.pos){pf={pos:{}};const old=store.get('cb.pf2',null);   // reprise de la version à relevés
   if(old&&old.pos)for(const k in old.pos){const s=(old.pos[k].snaps||[]).slice().sort((a,b)=>TD(a.d)-TD(b.d)).pop();if(s)pf.pos[k]={ops:[{d:s.d,t:'init',m:'eur',v:+s.v}]}}
   store.set('cb.pf3',pf)}
+// Chaque opération reçoit un identifiant (celles reprises d'une ancienne version n'en avaient pas)
+{let k=0,fix=false;for(const i in pf.pos){const p=pf.pos[i];if(!p||!Array.isArray(p.ops)){delete pf.pos[i];fix=true;continue}
+  p.ops.forEach(o=>{if(!o.id){o.id='o'+Date.now().toString(36)+(k++);fix=true}})}if(fix)store.set('cb.pf3',pf)}
 const savePf=()=>store.set('cb.pf3',pf);
 const opsOf=id=>(pf.pos[id]&&pf.pos[id].ops)||[];
 const held=e=>opsOf(e.id).length>0;
