@@ -1,6 +1,6 @@
 // Réseau d'abord, copie locale hors connexion. Seuls les fichiers de l'application
 // sont gardés : jamais les appels au relais EODHD.
-const CACHE = 'cours-bourse-v6';
+const CACHE = 'cours-bourse-v7';
 const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => {
   self.skipWaiting();
