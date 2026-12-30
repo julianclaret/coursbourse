@@ -10,123 +10,157 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cours">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1416" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
 <script>try{const t=JSON.parse(localStorage.getItem('cb.theme'));if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#5c636b,#8f9b9d);--rule:light-dark(#e3e6e8,#22302f);--field:light-dark(#f4f6f6,#162124);--up:light-dark(#0a7a3d,#3fcf7f);--down:light-dark(#b42318,#ff6b5e);
---s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263)}
+/* Direction C « Nuit » : fond sombre, cartes bordées, accent bleu ; version claire équivalente */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fa,#0d1117);--card:light-dark(#ffffff,#161b22);--ink:light-dark(#1f2328,#e6edf3);--mute:light-dark(#59636e,#8b949e);
+--rule:light-dark(#d8dee4,#21262d);--field:light-dark(#eef1f4,#21262d);--sel:light-dark(#ffffff,#30363d);--acc:light-dark(#0969da,#58a6ff);--onacc:light-dark(#ffffff,#0d1117);
+--up:light-dark(#1a7f37,#3fb950);--down:light-dark(#cf222e,#ff7b72);
+--s1:light-dark(#0969da,#58a6ff);--s2:light-dark(#bc4c00,#f0883e);--s3:light-dark(#1a7f37,#3fb950);--s4:light-dark(#8250df,#d2a8ff);--s5:light-dark(#bf3989,#f778ba);--s6:light-dark(#9a6700,#e3b341);
+--s7:light-dark(#0e7490,#39c5cf);--s8:light-dark(#cf222e,#ff7b72);--s9:light-dark(#57606a,#a5b0bb);--s10:light-dark(#8d6e63,#c29f8f);--s11:light-dark(#4f46e5,#8c9ae0);--s12:light-dark(#6e7a00,#c0ca33)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;--s9:light-dark(#0e9aa7,#25b5c2);--s10:light-dark(#8d6e63,#a1887f);--s11:light-dark(#5c6bc0,#8c9ae0);--s12:light-dark(#9e9d24,#c0ca33);min-width:0}
+*{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif}
-main{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 24px 32px}
-header{display:flex;align-items:center;height:44px;margin:0 -13px 16px 0}
-h1{flex:1;margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}
-h2{margin:32px 0 4px;font-size:16px;font-weight:600}
-button,input{font:inherit;color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 'IBM Plex Sans',system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:2px;min-height:56px;padding-left:8px}
+h1{flex:1;margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em}
+h2{margin:0 0 10px;font-size:15px;font-weight:600}
+button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;min-height:44px;cursor:pointer}
-:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.ico{width:44px;display:grid;place-items:center;color:var(--mute)}.ico.back{margin-left:-13px;color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a{color:var(--acc)}
+.ico{width:44px;display:grid;place-items:center;color:var(--ink);border-radius:22px}.ico.back{margin-left:-12px}
+.sub{margin:0 8px 12px;font-size:13px;color:var(--mute)}.sub.err{color:var(--down)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px;margin-bottom:12px}
+.cap{margin:0 0 4px;font-size:13px;color:var(--mute)}
+.seg{display:flex;gap:4px;background:var(--field);border-radius:10px;padding:3px;margin-top:10px}
+.seg button{flex:1;min-height:36px;border-radius:8px;font-size:13px;font-weight:500;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--sel);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--rule);padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+nav.tabs a{flex:1;max-width:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;text-decoration:none;color:var(--mute);font-size:11px;font-weight:500}
+nav.tabs a[aria-current=page]{color:var(--acc);font-weight:600}
+/* Cours */
 table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{padding:0;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
-thead th{padding:8px 0;font-weight:400;color:var(--mute)}
-th:first-child{width:36%;text-align:left}
+thead th{padding:8px 0;font-weight:400;font-size:12px;color:var(--mute)}thead th.on{color:var(--ink);font-weight:600}
+th:first-child{width:40%;text-align:left}
 .up{color:var(--up)}.down{color:var(--down)}
-.val{display:flex;align-items:center;gap:8px;width:100%;min-height:60px;text-align:left}
-.val i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--c,var(--rule))}
+.val{display:flex;align-items:center;gap:8px;width:100%;min-height:56px;text-align:left}
+.val i{flex:none;width:3px;height:28px;border-radius:2px;background:var(--c,var(--rule))}
 .val b,.val small{display:block;overflow:hidden;text-overflow:ellipsis}.val b{font-weight:600}.val small{font-size:12px;color:var(--mute);font-weight:400}
-tbody tr{cursor:pointer}tr.off{opacity:.45}tr.off i{background:var(--rule)}tr.hl>*{background:var(--field)}tr.hl b{text-decoration:underline;text-underline-offset:3px}
-.list label{display:flex;align-items:center;gap:6px;min-height:44px;font-size:13px;color:var(--mute)}.list input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
-.plot{position:relative;margin-top:20px}.plot svg{display:block;width:100%;height:260px;touch-action:pan-y}
+tbody tr{cursor:pointer}tr.hl>*{background:var(--field)}tr.hl b{text-decoration:underline;text-underline-offset:3px}
+td.on{font-weight:700}
+.plot{position:relative}.plot svg{display:block;width:100%;height:240px;touch-action:pan-y}
 .plot text{font-size:12px;fill:var(--mute);font-variant-numeric:tabular-nums}
-.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:13px;white-space:nowrap}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:13px;white-space:nowrap}
 .tip div{display:flex;align-items:center;gap:8px}.tip i{width:12px;height:3px;background:var(--c)}.tip b{min-width:60px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.tip span{color:var(--mute)}
 .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;pointer-events:none}
-.slide{display:flex;align-items:center;gap:14px;height:44px;margin-top:8px;font-size:14px;color:var(--mute)}
-.slide input{flex:1;accent-color:var(--ink)}.slide output{width:56px;text-align:right;color:var(--ink)}
-.stat{margin:12px 0 0;font-size:12px;color:var(--mute)}.stat.err{color:var(--down)}
-.field{display:block;font-size:14px;color:var(--mute)}
-.field input{display:block;width:100%;height:48px;margin-top:8px;padding:0 14px;border:0;border-radius:10px;background:var(--field);color:var(--ink);font-size:16px}
-.line{display:flex;gap:8px;align-items:flex-end}.line .field{flex:1}
-.main{height:48px;padding:0 18px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600}
-form{margin:0 0 20px}.hint{margin:8px 0 0;font-size:13px;color:var(--mute)}.hint a{color:inherit}
+/* Formulaires */
+.field{display:block;font-size:13px;color:var(--mute);margin-bottom:12px}
+.field input{display:block;width:100%;height:44px;margin-top:6px;padding:0 14px;border:0;border-radius:10px;background:var(--field);color:var(--ink);font-size:16px}
+.main{min-height:44px;padding:0 18px;border-radius:10px;background:var(--acc);color:var(--onacc);font-weight:600}
+.ghostb{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--rule);color:var(--ink);font-weight:600}
+form{margin:0}.hint{margin:8px 0 0;font-size:13px;color:var(--mute);line-height:1.5}.hint a{color:inherit}
 .found .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.found button{padding:0 12px;border-radius:10px;background:var(--field);color:var(--ink)}
-.list div.it{display:flex;align-items:center;min-height:60px;border-bottom:1px solid var(--rule)}.list span{flex:1}.list small{display:block;font-size:12px;color:var(--mute)}
-.list button{width:44px;margin-right:-13px;font-size:18px;color:var(--mute)}
-.link{font-size:14px;color:var(--mute);text-decoration:underline}
-/* Portefeuille et base des ETF */
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:4px}
-.kpi{border-top:1px solid var(--ink);padding-top:8px}.kpi span{display:block;font-size:12px;color:var(--mute)}
-.kpi b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:2px}.kpi small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
-.warn{margin:12px 0 0;padding:8px 12px;border-radius:10px;background:var(--field);font-size:13px;color:var(--mute)}.warn a{color:inherit}
+.io{display:flex;gap:8px}.io button{flex:1}
+/* Portefeuille */
+.big{font-size:40px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.kpi span{display:block;font-size:12px;color:var(--mute)}
+.kpi b{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.kpi small{display:block;font-size:12px;color:var(--mute)}
+.warn{margin:0 0 12px;padding:10px 12px;border-radius:10px;border:1px solid var(--rule);font-size:13px;color:var(--mute)}.warn a{color:inherit}
 .ptab th:first-child{width:46%}.ptab td,.ptab th{padding:10px 0}.ptab th[scope=row] b,.ptab th[scope=row] small{display:block;overflow:hidden;text-overflow:ellipsis}.ptab th[scope=row] b{font-weight:600}.ptab th[scope=row] small{font-size:12px;color:var(--mute);font-weight:400}
+.ptab tbody tr:last-child>*{border-bottom:0}
 .bar{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 4em;gap:10px;align-items:center;font-size:13px;min-height:28px}
-.bar .t{height:8px;border-radius:4px;background:var(--field);overflow:hidden}.bar .t i{display:block;height:100%;border-radius:4px;background:var(--ink)}
-.bar.m .t i{background:var(--mute)}.bar.h .t i{background:var(--s4)}.bar .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.bar .t{height:8px;border-radius:4px;background:var(--field);overflow:hidden}.bar .t i{display:block;height:100%;border-radius:4px;background:var(--acc)}
+.bar.m .t i{background:var(--mute)}.bar.h .t i{background:var(--s6)}.bar .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar .v{text-align:right;font-variant-numeric:tabular-nums}
 .leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute);margin-top:6px}.leg i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
-.search{display:block;width:100%;height:44px;margin:8px 0 4px;padding:0 14px;border:0;border-radius:10px;background:var(--field);color:var(--ink);font-size:16px}
-.grp{margin:16px 0 0;font-size:12px;color:var(--mute)}
-details.etf{border-bottom:1px solid var(--rule)}
+/* ETF */
+.search{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:10px;background:var(--field);color:var(--mute)}
+.search input{flex:1;height:100%;border:0;background:none;color:var(--ink);font-size:16px;outline:none}
+.chips{display:flex;gap:8px;margin:12px 0}.chips button{min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--rule);font-size:13px;font-weight:600;color:var(--mute)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#etfs{padding-top:2px;padding-bottom:4px}
+.grp{margin:10px 0 0;font-size:12px;color:var(--mute)}
+details.etf{border-bottom:1px solid var(--rule)}details.etf:last-child{border-bottom:0}
 details.etf summary{display:flex;align-items:center;gap:4px;min-height:60px;cursor:pointer;list-style:none}details.etf summary::-webkit-details-marker{display:none}
-details.etf summary .n{flex:1}details.etf summary .n small{display:block;font-size:12px;color:var(--mute)}details.etf summary .v{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.star{width:44px;margin-left:-13px;font-size:20px;color:var(--mute);flex:none}.star[aria-pressed=true]{color:var(--s4)}
-.eb{padding:0 0 16px}.eb h3{margin:16px 0 4px;font-size:14px;font-weight:600}
-.mini{table-layout:auto}.mini td{padding:8px 0;text-align:left}.mini td.r{text-align:right}.mini td.x{width:36px}.mini button{width:36px;min-height:36px;color:var(--mute);font-size:16px}
-.add{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.add input,.add select{flex:1 1 120px;height:44px;padding:0 12px;border:0;border-radius:10px;background:var(--field);color:var(--ink);font:inherit;font-size:16px}
-.add .main{height:44px}.err{color:var(--down);font-size:13px;margin:4px 0 0}
+details.etf summary .n{flex:1;font-weight:600}details.etf summary .n small{display:block;font-size:12px;color:var(--mute);font-weight:400}details.etf summary .v{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.star{width:44px;margin-left:-12px;font-size:20px;color:var(--mute);flex:none}.star[aria-pressed=true]{color:#e3a008}.star[aria-disabled=true]{opacity:.6}
+.eb{padding:0 0 14px 32px}.eb h3{margin:12px 0 4px;font-size:12px;font-weight:600;color:var(--mute)}
+.mini{table-layout:auto}.mini td{padding:7px 10px 7px 0;text-align:left;vertical-align:top;font-size:13px}.mini td.r{text-align:right;font-weight:600}.mini td.x{width:36px;padding-right:0}
+.mini td small{display:block;font-size:12px;color:var(--mute);font-weight:400}.mini button{width:36px;min-height:36px;color:var(--mute);font-size:16px}
+.add{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.add input,.add select{flex:1 1 110px;height:44px;padding:0 10px;border:0;border-radius:8px;background:var(--field);color:var(--ink);font:inherit;font-size:16px}
+.err{color:var(--down);font-size:13px;margin:4px 0 0}
 .src{font-size:12px;color:var(--mute);margin:6px 0 0}.src a{color:inherit}
 .tag{font-size:11px;border:1px solid var(--rule);border-radius:99px;padding:0 6px;margin-left:6px;color:var(--mute);font-weight:400;vertical-align:1px}
-.io{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}.io label{font-size:14px;color:var(--mute)}.io input{font-size:13px;max-width:100%}
-.ghostb{height:44px;padding:0 14px;border-radius:10px;background:var(--field);color:var(--ink)}
-.mini td small{display:block;font-size:12px;color:var(--mute)}.mini td{padding-right:10px;vertical-align:top}.mini td.x{padding-right:0}.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:14px}.chk input{width:18px;height:18px}
-.star[aria-disabled=true]{opacity:.55}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:14px}.chk input{width:18px;height:18px;accent-color:var(--acc)}
 </style>
 </head>
 <body>
 <main id="home">
-  <header><h1>Cours</h1><button type="button" class="ico" data-theme-btn aria-label="Changer de mode clair ou sombre"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button><button type="button" class="ico" id="pfBtn" aria-label="Portefeuille"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M9 2v7h7a7 7 0 1 1-7-7z"/><path d="M11.5 1.8a5 5 0 0 1 4.7 4.7h-4.7z"/></svg></button><button type="button" class="ico" id="open" aria-label="Réglages"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 6h7M13 6h3M2 12h3M9 12h7"/><circle cx="11" cy="6" r="2"/><circle cx="7" cy="12" r="2"/></svg></button></header>
-  <table><thead><tr><th scope="col">Prix € · var. %</th><th scope="col">1 m</th><th scope="col">3 m</th><th scope="col">6 m</th><th scope="col">1 an</th></tr></thead><tbody id="tb"></tbody></table>
-  <div class="plot" id="plot"><svg id="svg" tabindex="0" role="img" aria-label="Évolution en %"></svg><div class="tip" id="tip" hidden></div><div class="msg" id="msg" hidden></div></div>
-  <label class="slide">Durée<input id="months" type="range" min="1" max="12" step="1"><output id="mout"></output></label>
-  <p class="stat" id="hstat" role="status"></p>
-</main>
-
-<main id="settings" hidden>
-  <header><button type="button" class="ico back" id="back" aria-label="Retour"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3 5 9l6 6"/></svg></button><h1>Réglages</h1><button type="button" class="ico" data-theme-btn aria-label="Changer de mode clair ou sombre"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button></header>
-  <form id="keyForm"><label class="field">Adresse du relais<input id="relay" type="url" placeholder="https://….workers.dev" autocomplete="off" autocapitalize="off"></label>
-    <div class="line" style="margin-top:12px"><label class="field">Code d'accès<input id="code" type="password" placeholder="Votre code" autocomplete="off"></label><button class="main">Enregistrer</button></div>
-    <p class="hint">Enregistrés seulement sur cet appareil. Cours fournis par EODHD.</p></form>
-  <h2>Valeurs</h2>
-  <p class="hint">L'étoile affiche la valeur dans les cours (pour un fonds, sa valeur liquidative). Ouvrez une valeur pour saisir vos opérations (position de départ, achats, ventes, en euros ou en parts) : elles alimentent le Portefeuille.</p>
-  <form id="addForm"><input type="search" class="search" id="sym" placeholder="Rechercher ou ajouter : nom, ISIN, code…" aria-label="Rechercher ou ajouter une valeur" autocomplete="off" autocapitalize="characters"><div class="hint found" id="found" role="status" hidden></div></form>
-  <div id="etfs"></div>
-  <p class="hint">Cours de clôture ajustés, dividendes compris. Les valeurs cotées dans une autre devise sont converties en euros au taux du jour : leurs variations incluent l'effet de change.</p>
-  <p class="hint">Les 4 indices par défaut sont suivis via des ETF cotés à Francfort (Xetra), en euros : le prix est celui de l'ETF, pas le niveau de l'indice. Données à titre indicatif.</p>
-  <h2>Sauvegarde du portefeuille</h2>
-  <p class="hint">Vos opérations restent sur cet appareil. Exportez-les de temps en temps, ou pour les reprendre sur un autre appareil.</p>
-  <div class="io"><button type="button" class="ghostb" id="exportBtn">Exporter</button><label>Importer <input type="file" id="importFile" accept=".json,application/json"></label></div>
-  <p class="hint" id="ioMsg" role="status"></p>
+  <header><h1>Cours</h1><button type="button" class="ico" data-theme-btn aria-label="Changer de mode clair ou sombre"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button><button type="button" class="ico" data-settings aria-label="Réglages"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+  <p class="sub" id="hstat" role="status"></p>
+  <section class="card">
+    <p class="cap" id="since"></p>
+    <div class="plot" id="plot"><svg id="svg" tabindex="0" role="img" aria-label="Évolution en %"></svg><div class="tip" id="tip" hidden></div><div class="msg" id="msg" hidden></div></div>
+    <div class="seg" id="periods" role="group" aria-label="Durée du graphique"><button type="button" data-m="1">1 m</button><button type="button" data-m="3">3 m</button><button type="button" data-m="6">6 m</button><button type="button" data-m="12">1 an</button></div>
+  </section>
+  <table id="ctab"><thead><tr><th scope="col">Valeur</th><th scope="col" data-m="1">1 m</th><th scope="col" data-m="3">3 m</th><th scope="col" data-m="6">6 m</th><th scope="col" data-m="12">1 an</th></tr></thead><tbody id="tb"></tbody></table>
 </main>
 
 <main id="portfolio" hidden>
-  <header><button type="button" class="ico back" data-back aria-label="Retour"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3 5 9l6 6"/></svg></button><h1>Portefeuille</h1><button type="button" class="ico" data-theme-btn aria-label="Changer de mode clair ou sombre"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button></header>
-  <p class="hint" id="pEmpty" hidden>Aucun placement pour l'instant. Dans les <a href="#reglages" data-go="reglages">réglages</a>, ouvrez un ETF et saisissez votre position de départ.</p>
+  <header><h1>Portefeuille</h1><button type="button" class="ico" data-theme-btn aria-label="Changer de mode clair ou sombre"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button><button type="button" class="ico" data-settings aria-label="Réglages"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+  <p class="hint card" id="pEmpty" hidden>Aucun placement pour l'instant. Dans l'onglet <a href="#etf" data-go="etf">ETF</a>, ouvrez un ETF et saisissez votre position de départ.</p>
   <div id="pBody">
-    <div class="kpis" id="kpis"></div>
+    <section class="card" id="kpis"></section>
     <div id="pWarn"></div>
-    <h2>Valeur dans le temps</h2>
-    <div class="plot"><svg id="psvg" role="img" aria-label="Valeur du portefeuille"></svg></div>
-    <div class="leg" id="pleg"></div>
-    <h2>Par ETF</h2>
-    <table class="ptab"><thead><tr><th scope="col">ETF</th><th scope="col">Valeur</th><th scope="col">ETF 1 an</th><th scope="col">Vous</th></tr></thead><tbody id="ptab"></tbody></table>
-    <h2>Par zone</h2><div id="zones"></div>
-    <h2>Par pays</h2><div id="countries"></div>
+    <section class="card"><p class="cap" id="pcap">Valeur du portefeuille</p><div class="plot"><svg id="psvg" role="img" aria-label="Valeur du portefeuille"></svg></div><div class="leg" id="pleg"></div></section>
+    <section class="card"><h2>Par ETF</h2><table class="ptab"><thead><tr><th scope="col">ETF</th><th scope="col">Valeur</th><th scope="col">ETF 1 an</th><th scope="col">Vous</th></tr></thead><tbody id="ptab"></tbody></table></section>
+    <section class="card"><h2>Par zone</h2><div id="zones"></div></section>
+    <section class="card"><h2>Par pays</h2><div id="countries"></div></section>
     <p class="hint">Valeur = parts détenues × cours de clôture du jour ; chaque opération en euros est convertie en parts au cours de sa date. « Votre rendement » tient compte du moment de vos achats et ventes (méthode de Dietz modifiée) ; « Performance des ETF » enchaîne les variations jour après jour, sans cet effet. Répartition pondérée par la valeur actuelle de chaque ETF ; pour les ETF synthétiques, c'est celle de l'indice suivi. Les ETF à levier x2 comptent pour leur valeur, sans doubler l'exposition.</p>
   </div>
 </main>
+
+<main id="etfpage" hidden>
+  <header><h1>ETF</h1><button type="button" class="ico" data-theme-btn aria-label="Changer de mode clair ou sombre"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button><button type="button" class="ico" data-settings aria-label="Réglages"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+  <form id="addForm"><label class="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><input type="search" id="sym" placeholder="Rechercher ou ajouter : nom, ISIN, code" aria-label="Rechercher ou ajouter une valeur" autocomplete="off" autocapitalize="characters"></label><div class="hint found" id="found" role="status" hidden></div></form>
+  <div class="chips" id="chips" role="group" aria-label="Filtrer la liste"><button type="button" data-f="suivis">Suivis</button><button type="button" data-f="detenus">Détenus</button><button type="button" data-f="tous">Tous</button></div>
+  <section class="card" id="etfs" style="padding-top:2px;padding-bottom:4px"></section>
+  <p class="hint">L'étoile affiche la valeur dans les cours (pour un fonds, sa valeur liquidative). Ouvrez une valeur pour saisir vos opérations (position de départ, achats, ventes, en euros ou en parts) : elles alimentent le Portefeuille.</p>
+</main>
+
+<main id="settings" hidden>
+  <header><button type="button" class="ico back" id="back" aria-label="Retour"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg></button><h1>Réglages</h1><button type="button" class="ico" data-theme-btn aria-label="Changer de mode clair ou sombre"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
+  <section class="card"><h2>Source des cours</h2>
+    <form id="keyForm"><label class="field">Adresse du relais EODHD<input id="relay" type="url" placeholder="https://….workers.dev" autocomplete="off" autocapitalize="off"></label>
+      <label class="field">Code d'accès<input id="code" type="password" placeholder="Votre code" autocomplete="off"></label>
+      <button class="main" style="width:100%">Enregistrer</button>
+      <p class="hint">Enregistrés seulement sur cet appareil.</p></form>
+  </section>
+  <section class="card"><h2>Apparence</h2><div class="seg" id="themeSeg" role="group" aria-label="Apparence" style="margin-top:0"><button type="button" data-t="">Automatique</button><button type="button" data-t="light">Clair</button><button type="button" data-t="dark">Sombre</button></div></section>
+  <section class="card"><h2>Sauvegarde</h2>
+    <p class="hint" style="margin:0 0 12px">Vos opérations et valeurs suivies restent sur cet appareil. Exportez-les de temps en temps, ou pour les reprendre sur un autre appareil.</p>
+    <div class="io"><button type="button" class="main" id="exportBtn">Exporter</button><button type="button" class="ghostb" id="importBtn">Importer</button></div>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <p class="hint" id="ioMsg" role="status"></p>
+  </section>
+  <section class="card"><h2>À propos</h2>
+    <p class="hint" style="margin:0">Cours de clôture ajustés EODHD, dividendes compris. Les valeurs cotées dans une autre devise sont converties en euros au taux du jour : leurs variations incluent l'effet de change.</p>
+    <p class="hint">Les 4 indices par défaut sont suivis via des ETF cotés à Francfort (Xetra), en euros : le prix est celui de l'ETF, pas le niveau de l'indice. Répartitions par pays : Amundi ETF, justETF et reportings des gérants, relevées en décembre 2026. Données à titre indicatif.</p>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Navigation principale">
+  <a href="#" data-tab=""><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 8-9"/><path d="M3 21h18"/></svg>Cours</a>
+  <a href="#portefeuille" data-tab="portefeuille"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3v9h9a9 9 0 1 1-9-9z"/><path d="M15 2.5a7 7 0 0 1 6.5 6.5H15z"/></svg>Portefeuille</a>
+  <a href="#etf" data-tab="etf"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>ETF</a>
+</nav>
 
 <!-- Base des ETF et fonds : répartitions par pays relevées du 28 au 30/12/2026 -->
 <script>window.PEA={"db":[{"isin":"LU1681043599","name":"Amundi MSCI World Swap UCITS ETF Acc","code":"CW8","idx":"MSCI World","key":"MSCI World","cat":"Actions Internationales Large-Mid Caps Pays Développés","ter":"0,38%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"IE0002XZSHO1","name":"iShares MSCI World Swap PEA UCITS ETF","code":"WPEA","idx":"MSCI World","key":"MSCI World","cat":"Actions Internationales Large-Mid Caps Pays Développés","ter":"0,20%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR001400U5Q4","name":"Amundi PEA Monde (MSCI World) UCITS ETF","code":"DCAM","idx":"MSCI World","key":"MSCI World","cat":"Actions Internationales Large-Mid Caps Pays Développés","ter":"0,20%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"LU2655993207","name":"Amundi MSCI World Swap UCITS ETF EUR Dist","code":"EWLD","idx":"MSCI World","key":"MSCI World","cat":"Actions Internationales Large-Mid Caps Pays Développés","ter":"0,38%","repl":"Synthétique","dist":"Distribuant","lev":false},{"isin":"FR0014017NX3","name":"Amundi PEA Global (MSCI ACWI) UCITS ETF Acc","code":"GPEA","idx":"MSCI All Country World","key":"MSCI All Country World","cat":"Actions Internationales Large-Mid Caps Pays Développés et Émergents","ter":"0,30%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"IE000EJRTMF9","name":"iShares MSCI All Country World Swap PEA UCITS ETF","code":"APEA","idx":"MSCI All Country World","key":"MSCI All Country World","cat":"Actions Internationales Large-Mid Caps Pays Développés et Émergents","ter":"0,15%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR0014010HV4","name":"Amundi MSCI World (2x) Leveraged UCITS ETF Acc","code":"LWLD","idx":"MSCI World x2","key":"MSCI World","cat":"Actions Internationales Large-Mid Caps Pays Développés","ter":"0,60%","repl":"Synthétique","dist":"Capitalisant","lev":true},{"isin":"FR0011550185","name":"BNP Paribas Easy S&P 500 UCITS ETF EUR","code":"ESE","idx":"S&P 500","key":"S&P 500","cat":"Actions Large Caps USA","ter":"0,14%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR0011871128","name":"Amundi PEA S&P 500 UCITS ETF Acc","code":"PSP5","idx":"S&P 500","key":"S&P 500","cat":"Actions Large Caps USA","ter":"0,12%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR0011550680","name":"BNP Paribas Easy S&P 500 UCITS ETF EUR Dist","code":"ESDD","idx":"S&P 500","key":"S&P 500","cat":"Actions Large Caps USA","ter":"0,14%","repl":"Synthétique","dist":"Distribuant","lev":false},{"isin":"IE000DQLYVB9","name":"iShares S&P500 Swap PEA UCITS ETF","code":"SPEA","idx":"S&P 500","key":"S&P 500","cat":"Actions Large Caps USA","ter":"0,10%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR0013412285","name":"Amundi PEA S&P 500 Screened UCITS ETF - Acc","code":"PE500","idx":"S&P 500 ESG","key":"S&P 500 ESG","cat":"Actions Large Caps USA","ter":"0,25%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"LU1681042864","name":"Amundi PEA MSCI USA ESG Selection UCITS ETF EUR","code":"CU2","idx":"MSCI USA ESG","key":"MSCI USA ESG","cat":"Actions Large-Mid Caps USA","ter":"0,35%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR0010755611","name":"Amundi MSCI USA Daily (2x) Leveraged UCITS ETF Acc","code":"CL2","idx":"MSCI USA x2","key":"MSCI USA","cat":"Actions Large-Mid Caps USA","ter":"0,50%","repl":"Synthétique","dist":"Capitalisant","lev":true},{"isin":"FR0011871110","name":"Amundi PEA Nasdaq-100 UCITS ETF Acc","code":"PUST","idx":"Nasdaq-100","key":"Nasdaq-100","cat":"Actions Large Caps USA","ter":"0,30%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR001400ZGR7","name":"Amundi PEA Nasdaq-100 UCITS ETF S - Acc","code":"PNAS","idx":"Nasdaq-100","key":"Nasdaq-100","cat":"Actions Large Caps USA","ter":"0,30%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"IE0007W9DKR4","name":"iShares NASDAQ 100 Swap PEA UCITS ETF","code":"NPEA","idx":"Nasdaq-100","key":"Nasdaq-100","cat":"Actions Large Caps USA","ter":"0,20%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR0010342592","name":"Amundi Nasdaq-100 Daily (2x) Leveraged UCITS ETF Acc","code":"LQQ","idx":"Nasdaq-100 x2","key":"Nasdaq-100","cat":"Actions Large Caps USA","ter":"0,60%","repl":"Synthétique","dist":"Capitalisant","lev":true},{"isin":"LU1681038839","name":"Amundi Russell 2000 UCITS ETF USD Acc","code":"RS2U","idx":"Russell 2000","key":"Russell 2000","cat":"Actions Small Caps USA","ter":"0,35%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"LU1681038672","name":"Amundi Russell 2000 UCITS ETF EUR Acc","code":"RS2K","idx":"Russell 2000","key":"Russell 2000","cat":"Actions Small Caps USA","ter":"0,35%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR0011550193","name":"BNP Paribas Easy Stoxx Europe 600 UCITS ETF - EUR","code":"ETZ","idx":"Stoxx Europe 600","key":"Stoxx Europe 600","cat":"Actions Large, Mid & Small Caps Europe","ter":"0,19%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR0011550672","name":"BNP Paribas Easy STOXX EUROPE 600 UCITS ETF - EUR Dist","code":"ETZD","idx":"Stoxx Europe 600","key":"Stoxx Europe 600","cat":"Actions Large, Mid & Small Caps Europe","ter":"0,19%","repl":"Synthétique","dist":"Distribuant","lev":false},{"isin":"FR0013412038","name":"Amundi PEA MSCI Europe UCITS ETF","code":"PCEU","idx":"MSCI Europe","key":"MSCI Europe","cat":"Actions Large-Mid Caps Europe","ter":"0,15%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"LU3195985372","name":"Indépendance AM Europe Mid UCITS ETF E (C) EUR","code":"IEMID","idx":"Stoxx Europe ex UK Mid Caps","key":"Stoxx Europe ex UK Mid Caps","cat":"Actions Mid Caps Europe","ter":"1,56%","repl":"Gestion active","dist":"Capitalisant","lev":false},{"isin":"LU1681047236","name":"Amundi Core EURO STOXX 50 UCITS ETF EUR Acc","code":"C50","idx":"EURO STOXX 50","key":"EURO STOXX 50","cat":"Actions Large Caps Zone Euro","ter":"0,09%","repl":"Physique","dist":"Capitalisant","lev":false},{"isin":"LU1681047319","name":"Amundi Core EURO STOXX 50 UCITS ETF EUR Dist","code":"CD5","idx":"EURO STOXX 50","key":"EURO STOXX 50","cat":"Actions Large Caps Zone Euro","ter":"0,09%","repl":"Physique","dist":"Distribuant","lev":false},{"isin":"FR0007054358","name":"Amundi EURO STOXX 50 II UCITS ETF Acc","code":"MSE","idx":"EURO STOXX 50","key":"EURO STOXX 50","cat":"Actions Large Caps Zone Euro","ter":"0,20%","repl":"Physique","dist":"Capitalisant","lev":false},{"isin":"LU2089238112","name":"Amundi Prime Eurozone UCITS ETF Acc","code":"PRAZ","idx":"Solactive Zone Euro","key":"Solactive Zone Euro","cat":"Actions Large-Mid Caps Zone Euro","ter":"0,05%","repl":"Physique","dist":"Capitalisant","lev":false},{"isin":"LU0908501058","name":"Amundi MSCI EMU ESG Broad Transition UCITS ETF Acc","code":"MFED","idx":"MSCI EMU ESG","key":"MSCI EMU ESG","cat":"Actions Large-Mid Caps Zone Euro","ter":"0,12%","repl":"Physique","dist":"Capitalisant","lev":false},{"isin":"FR0007052782","name":"Amundi CAC 40 UCITS ETF Dist","code":"CAC","idx":"CAC 40","key":"CAC 40","cat":"Actions Françaises","ter":"0,25%","repl":"Physique","dist":"Distribuant","lev":false},{"isin":"FR0013380607","name":"Amundi CAC 40 UCITS ETF Acc","code":"CACC","idx":"CAC 40","key":"CAC 40","cat":"Actions Françaises","ter":"0,25%","repl":"Physique","dist":"Capitalisant","lev":false},{"isin":"FR0013411980","name":"Amundi PEA Japon (TOPIX) UCITS ETF EUR Acc","code":"PTPXE","idx":"Topix","key":"Topix","cat":"Actions Japon","ter":"0,20%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR0013412020","name":"Amundi PEA Emergent (MSCI Emerging) ESG Transition UCITS ETF - Acc","code":"PAEEM","idx":"MSCI Emerging Markets ESG","key":"MSCI Emerging Markets ESG","cat":"Actions Large-Mid Caps Pays Émergents","ter":"0,30%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR001400ZGO4","name":"Amundi PEA Emergent (MSCI Emerging) ESG Transition UCITS ETF S - Acc","code":"PEMS","idx":"MSCI Emerging Markets ESG","key":"MSCI Emerging Markets ESG","cat":"Actions Large-Mid Caps Pays Émergents","ter":"0,30%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"IE000K49GS28","name":"iShares MSCI Emerging Markets Swap PEA UCITS ETF","code":"MPEA","idx":"MSCI Emerging Markets","key":"MSCI Emerging Markets","cat":"Actions Large-Mid Caps Pays Émergents","ter":"0,15%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR0013412012","name":"Amundi PEA Asie Emergente (MSCI Emerging Asia) Screened UCITS ETF Acc","code":"PAASI","idx":"MSCI EM Asie ESG","key":"MSCI EM Asie ESG","cat":"Actions Large-Mid Caps Pays Émergents Asie","ter":"0,30%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR0011869320","name":"Amundi PEA Inde (MSCI India) UCITS ETF Acc","code":"PINR","idx":"MSCI Inde","key":"MSCI Inde","cat":"Actions Large-Mid Caps Inde","ter":"0,85%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR0011440478","name":"Amundi PEA Emergent EMEA (MSCI Emerging EMEA) ESG Transition UCITS ETF Acc","code":"PLEM","idx":"MSCI EM EMEA ESG","key":"MSCI EM EMEA ESG","cat":"Actions Large-Mid Caps Pays Émergents EMEA","ter":"0,55%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR0010717090","name":"Amundi MSCI EMU High Dividend UCITS ETF Acc","code":"CD8","idx":"MSCI EMU Dividendes","key":"MSCI EMU Dividendes","cat":"Actions Zone Euro à Dividendes","ter":"0,30%","repl":"Physique","dist":"Capitalisant","lev":false},{"isin":"LU1834983477","name":"Amundi STOXX Europe 600 Banks UCITS ETF Acc","code":"BNK","idx":"Stoxx Europe 600 Banques","key":"Stoxx Europe 600 Banques","cat":"Actions Sectorielles Européennes","ter":"0,30%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"LU2082996112","name":"Amundi STOXX Europe 600 Banks UCITS ETF Dist","code":"INDA","idx":"Stoxx Europe 600 Banques","key":"Stoxx Europe 600 Banques","cat":"Actions Sectorielles Européennes","ter":"0,30%","repl":"Synthétique","dist":"Distribuant","lev":false},{"isin":"LU1834986900","name":"Amundi STOXX Europe 600 Healthcare UCITS ETF Acc","code":"HLT","idx":"Stoxx Europe 600 Santé","key":"Stoxx Europe 600 Santé","cat":"Actions Sectorielles Européennes","ter":"0,30%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"LU1834987890","name":"Amundi STOXX Europe 600 Industrials UCITS ETF Acc","code":"IND","idx":"Stoxx Europe 600 Industrie","key":"Stoxx Europe 600 Industrie","cat":"Actions Sectorielles Européennes","ter":"0,30%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"LU1834988518","name":"Amundi STOXX Europe 600 Technology UCITS ETF Acc","code":"TNO","idx":"Stoxx Europe 600 Technologie","key":"Stoxx Europe 600 Technologie","cat":"Actions Sectorielles Européennes","ter":"0,30%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"LU2082998837","name":"Amundi STOXX Europe 600 Technology UCITS ETF Dist","code":"CSTA","idx":"Stoxx Europe 600 Technologie","key":"Stoxx Europe 600 Technologie","cat":"Actions Sectorielles Européennes","ter":"0,30%","repl":"Synthétique","dist":"Distribuant","lev":false},{"isin":"FR0013412269","name":"Amundi PEA US Tech Screened UCITS ETF - Acc","code":"PANX","idx":"US Tech 100 ESG","key":"US Tech 100 ESG","cat":"Actions Sectorielles USA","ter":"0,30%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR0011882364","name":"Amundi PEA Eau (MSCI Water) UCITS ETF Capi","code":"AWAT","idx":"MSCI Water","key":"MSCI Water","cat":"Actions Sectorielles Internationales","ter":"0,60%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"FR0013346681","name":"Amundi PEA Euro Court Terme UCITS ETF Acc","code":"OBLI","idx":"€STR","key":"€STR","cat":"Monétaire Euro","ter":"0,25%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"DE000A0H0728","name":"iShares Diversified Commodity Swap UCITS ETF (DE)","code":"CMSE","idx":"Bloomberg Commodity","key":"Bloomberg Commodity","cat":"Matières premières","ter":"0,46%","repl":"Synthétique","dist":"Capitalisant","lev":false},{"isin":"IE0000RZCP41","name":"WisdomTree Gold and Precious Metals UCITS ETF USD (Acc)","code":"WTPM","idx":"WisdomTree Gold and Precious Metals","key":"WisdomTree Gold and Precious Metals","cat":"Métaux Précieux","ter":"0,35%","repl":"—","dist":"","lev":false},{"isin":"LU1598689153","name":"Amundi MSCI EMU Small Cap ESG Broad Transition UCITS ETF Dist","code":"MMS","idx":"MSCI EMU Small Cap ESG","key":"MSCI EMU Small Cap ESG","cat":"Actions Zone Euro Petites Caps","ter":"0,40%","repl":"—","dist":"Distribuant","lev":false},{"isin":"IE00B5BMR087","name":"iShares Core S&P 500 UCITS ETF","code":"SXR8","sym":"SXR8.XETRA","idx":"S&P 500 (hors PEA)","key":"S&P 500","cat":"","ter":"","repl":"Physique","dist":"Capitalisant","lev":false},{"isin":"LU0908500753","name":"Amundi Core STOXX Europe 600 UCITS ETF Acc","code":"LYP6","sym":"LYP6.XETRA","idx":"Stoxx Europe 600 (hors PEA)","key":"Stoxx Europe 600","cat":"","ter":"","repl":"Physique","dist":"Capitalisant","lev":false},{"isin":"IE00B53L3W79","name":"iShares Core EURO STOXX 50 UCITS ETF","code":"SXRT","sym":"SXRT.XETRA","idx":"EURO STOXX 50 (hors PEA)","key":"EURO STOXX 50","cat":"","ter":"","repl":"Physique","dist":"Capitalisant","lev":false},{"isin":"IE00B53SZB19","name":"iShares NASDAQ 100 UCITS ETF","code":"SXRV","sym":"SXRV.XETRA","idx":"Nasdaq-100 (hors PEA)","key":"Nasdaq-100","cat":"","ter":"","repl":"Physique","dist":"Capitalisant","lev":false},{"isin":"LU1832174962","name":"Indépendance AM Europe Small A (C)","code":"LU1832174962","sym":"LU1832174962.EUFUND","l":"Indép. Small A","fund":true,"idx":"Gestion active · réf. STOXX Europe Small ex UK","key":"Indépendance Europe Small","cat":"Actions Europe Petites et Moyennes Caps (fonds)","ter":"1,95%","repl":"Physique","dist":"Capitalisant","lev":false},{"isin":"LU1832175001","name":"Indépendance AM Europe Small I (C)","code":"LU1832175001","sym":"LU1832175001.EUFUND","l":"Indép. Small I","fund":true,"idx":"Gestion active · réf. STOXX Europe Small ex UK","key":"Indépendance Europe Small","cat":"Actions Europe Petites et Moyennes Caps (fonds)","ter":"1,40%","repl":"Physique","dist":"Capitalisant","lev":false},{"isin":"FR0013412004","name":"Amundi PEA Amérique Latine (MSCI Emerging Latin America) Selection UCITS ETF Acc","code":"PALAT","idx":"MSCI EM Amérique latine","key":"MSCI EM Amérique latine","cat":"Actions Amérique latine","ter":"0,30%","repl":"Synthétique","dist":"Capitalisant","lev":false}],"idx":{"MSCI World":{"src":"Amundi ETF (page produit)","date":"2026-12-23","url":"https://www.amundietf.fr/fr/particuliers/produits/equity/amundi-pea-monde-msci-world-ucits-etf/fr001400u5q4","geo":{"États-Unis":73.12,"Japon":5.57,"Royaume-Uni":3.49,"Canada":3.42,"Suisse":2.33,"France":2.29,"Allemagne":2.07,"Australie":1.5,"Pays-Bas":1.23,"Espagne":0.91,"Suède":0.83,"Italie":0.77,"Hong Kong":0.44,"Danemark":0.4,"Singapour":0.37,"Belgique":0.3,"Israël":0.27,"Finlande":0.26,"Norvège":0.16,"Irlande":0.1,"Autriche":0.08,"Portugal":0.05,"Nouvelle-Zélande":0.05}},"MSCI All Country World":{"src":"Amundi ETF (page produit)","date":"2026-12-23","url":"https://www.amundietf.fr/fr/particuliers/produits/equity/amundi-pea-global-msci-acwi-ucits-etf-acc/fr0014017nx3","geo":{"États-Unis":65.26,"Japon":4.98,"Royaume-Uni":3.11,"Canada":3.06,"Taïwan":2.74,"Chine":2.25,"Suisse":2.08,"France":2.05,"Corée du Sud":2.0,"Allemagne":1.85,"Inde":1.54,"Australie":1.34,"Pays-Bas":1.1,"Espagne":0.81,"Suède":0.74,"Italie":0.68,"Brésil":0.42,"Hong Kong":0.39,"Danemark":0.36,"Afrique du Sud":0.34,"Singapour":0.33,"Arabie saoudite":0.28,"Belgique":0.27,"Israël":0.24,"Finlande":0.23,"Mexique":0.19,"Émirats arabes unis":0.18,"Norvège":0.14,"Pologne":0.13,"Thaïlande":0.11,"Malaisie":0.1,"Irlande":0.09,"Autriche":0.07,"Koweït":0.07,"Grèce":0.07,"Qatar":0.06,"Indonésie":0.05,"Chili":0.05,"Portugal":0.04,"Pérou":0.04,"Nouvelle-Zélande":0.04,"Turquie":0.04,"Hongrie":0.04,"Philippines":0.03,"Colombie":0.02,"Tchéquie":0.01,"Égypte":0.01}},"S&P 500":{"src":"justETF (fiche ETF)","date":"2026-08-31","url":"https://www.justetf.com/fr/etf-profile.html?isin=FR0011871128","geo":{"États-Unis":97.65,"Irlande":1.16,"Autres pays":1.19},"oz":"Amérique du Nord"},"S&P 500 ESG":{"src":"justETF (fiche ETF)","date":"2026-08-25","url":"https://www.justetf.com/fr/etf-profile.html?isin=FR0013412285","geo":{"États-Unis":96.34,"Irlande":1.87,"Autres pays":1.79},"oz":"Amérique du Nord"},"MSCI USA ESG":{"src":"justETF (fiche ETF)","date":"2026-08-25","url":"https://www.justetf.com/fr/etf-profile.html?isin=LU1681042864","geo":{"États-Unis":95.34,"Irlande":1.86,"Singapour":1.09,"Autres pays":1.71},"oz":"Amérique du Nord"},"MSCI USA":{"src":"Amundi ETF (reporting mensuel)","date":"2026-11-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0010755611/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"États-Unis":100}},"Nasdaq-100":{"src":"justETF (fiche ETF)","date":"2026-08-26","url":"https://www.justetf.com/fr/etf-profile.html?isin=FR0011871110","geo":{"États-Unis":94.43,"Royaume-Uni":1.67,"Pays-Bas":1.4,"Canada":1.01,"Autres pays":1.49},"oz":"Amérique du Nord"},"Russell 2000":{"src":"justETF (fiche ETF)","date":"2026-08-31","url":"https://www.justetf.com/fr/etf-profile.html?isin=LU1681038672","geo":{"États-Unis":95.11,"Bermudes":1.66,"Autres pays":3.23},"oz":"Amérique du Nord"},"Stoxx Europe 600":{"src":"Amundi ETF (reporting mensuel) — Amundi Core STOXX Europe 600","date":"2026-09-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/LU0908500753/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"Royaume-Uni":22.87,"France":14.76,"Suisse":13.51,"Allemagne":13.1,"Pays-Bas":8.36,"Espagne":6.03,"Italie":5.74,"Suède":4.76,"Danemark":2.55,"Finlande":1.97,"Belgique":1.84,"Norvège":1.24,"Pologne":1.02,"Irlande":0.72,"Autriche":0.67,"Grèce":0.54,"Autres pays":0.32},"oz":"Europe"},"MSCI Europe":{"src":"Amundi ETF (reporting mensuel)","date":"2025-05-31","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0013412038/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"Royaume-Uni":22.39,"France":16.83,"Allemagne":15.6,"Suisse":14.6,"Pays-Bas":6.9,"Suède":5.47,"Espagne":4.91,"Italie":4.74,"Danemark":3.55,"Finlande":1.57,"Belgique":1.46,"Norvège":0.93,"Autres pays":1.04},"oz":"Europe"},"Stoxx Europe ex UK Mid Caps":{"src":"Reporting Indépendance AM (portefeuille du fonds, gestion active) — à vérifier","date":"2026-09-30","url":"https://assets.finanzfluss.de/hippoverse/documents/LU3195985372-factsheet.pdf","geo":{"France":27.1,"Espagne":14.1,"Pays-Bas":9.1,"Italie":8.1,"Royaume-Uni":7.9,"Autres pays d'Europe":33.7}},"EURO STOXX 50":{"src":"Amundi ETF (reporting mensuel)","date":"2025-05-31","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/LU1681047236/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"France":36.94,"Allemagne":28.95,"Pays-Bas":13.33,"Espagne":8.84,"Italie":8.46,"Finlande":1.78,"Belgique":1.7}},"Solactive Zone Euro":{"src":"Amundi ETF (reporting mensuel)","date":"2026-09-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/LU2089238112/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"France":25.74,"Allemagne":25.51,"Pays-Bas":17.17,"Espagne":11.21,"Italie":10.06,"Finlande":3.61,"Belgique":2.96,"Irlande":1.67,"Autriche":1.45,"Portugal":0.62}},"MSCI EMU ESG":{"src":"Amundi ETF (reporting mensuel)","date":"2026-09-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/LU0908501058/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"France":25.75,"Allemagne":23.11,"Pays-Bas":18.07,"Espagne":11.82,"Italie":10.42,"Finlande":4.05,"Belgique":3.48,"Autriche":1.28,"Irlande":1.21,"Portugal":0.81}},"CAC 40":{"src":"Amundi ETF (reporting mensuel)","date":"2026-11-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0007052782/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"France":98.72,"Pays-Bas":1.28}},"Topix":{"src":"Amundi ETF (reporting mensuel)","date":"2026-09-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0013411980/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"Japon":100}},"MSCI Emerging Markets ESG":{"src":"Amundi ETF (reporting mensuel)","date":"2026-11-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0013412020/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"Taïwan":26.89,"Chine":20.89,"Corée du Sud":17.37,"Inde":13.9,"Brésil":4.29,"Afrique du Sud":3.31,"Arabie saoudite":2.59,"Mexique":1.89,"Émirats arabes unis":1.56,"Pologne":1.22,"Malaisie":1.07,"Thaïlande":0.91,"Grèce":0.59,"Koweït":0.52,"Qatar":0.5,"Autres pays":2.49},"oz":"Autres pays émergents"},"MSCI Emerging Markets":{"src":"Amundi ETF (reporting mensuel) — Amundi MSCI Emerging Markets Swap","date":"2026-11-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/LU1681045370/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"Taïwan":26.87,"Chine":20.75,"Corée du Sud":17.36,"Inde":13.98,"Brésil":4.2,"Afrique du Sud":3.19,"Arabie saoudite":2.56,"Mexique":1.85,"Émirats arabes unis":1.59,"Pologne":1.22,"Malaisie":0.97,"Thaïlande":0.97,"Grèce":0.63,"Koweït":0.62,"Qatar":0.54,"Autres pays":2.68},"oz":"Autres pays émergents"},"MSCI EM Asie ESG":{"src":"Amundi ETF (reporting mensuel)","date":"2026-11-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0013412012/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"Taïwan":34.45,"Chine":25.21,"Corée du Sud":21.59,"Inde":15.56,"Thaïlande":1.24,"Malaisie":1.06,"Indonésie":0.53,"Autres pays":0.36},"oz":"Asie-Pacifique"},"MSCI Inde":{"src":"Amundi ETF (reporting mensuel)","date":"2026-09-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0011869320/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"Inde":100}},"MSCI EM EMEA ESG":{"src":"Amundi ETF (reporting mensuel)","date":"2026-09-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0011440478/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"Afrique du Sud":30.02,"Arabie saoudite":23.25,"Émirats arabes unis":12.36,"Pologne":11.49,"Grèce":5.74,"Koweït":5.17,"Qatar":4.38,"Turquie":3.59,"Hongrie":3.14,"Tchéquie":0.85}},"MSCI EMU Dividendes":{"src":"Amundi ETF (reporting mensuel)","date":"2026-09-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0010717090/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"France":28.36,"Allemagne":23.49,"Italie":15.27,"Espagne":11.82,"Pays-Bas":9.76,"Finlande":3.59,"Irlande":3.12,"Autriche":1.92,"Belgique":1.39,"Portugal":1.28}},"Stoxx Europe 600 Banques":{"src":"Amundi ETF (reporting mensuel)","date":"2026-11-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/LU1834983477/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"Royaume-Uni":26.14,"Espagne":18.5,"Italie":14.32,"France":8.31,"Pays-Bas":5.34,"Suède":4.63,"Allemagne":3.67,"Finlande":2.85,"Autriche":2.69,"Pologne":2.54,"Danemark":2.54,"Grèce":2.15,"Irlande":2.06,"Norvège":1.69,"Belgique":1.45,"Suisse":0.63,"Autres pays":0.49},"oz":"Europe"},"Stoxx Europe 600 Santé":{"src":"Amundi ETF (reporting mensuel)","date":"2026-11-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/LU1834986900/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"Suisse":41.53,"Royaume-Uni":22.11,"France":10.47,"Danemark":10.42,"Allemagne":7.16,"Belgique":5.24,"Pays-Bas":1.17,"Suède":1.12,"Finlande":0.59,"Autres pays":0.18},"oz":"Europe"},"Stoxx Europe 600 Industrie":{"src":"Amundi ETF (reporting mensuel)","date":"2026-11-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/LU1834987890/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"France":25.52,"Royaume-Uni":16.59,"Allemagne":16.31,"Suisse":13.61,"Suède":11.67,"Espagne":3.07,"Finlande":2.78,"Pays-Bas":2.77,"Danemark":2.69,"Italie":2.62,"Norvège":0.97,"Irlande":0.59,"Autres pays":0.8},"oz":"Europe"},"Stoxx Europe 600 Technologie":{"src":"Amundi ETF (reporting mensuel)","date":"2026-09-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/LU1834988518/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"Pays-Bas":43.73,"Allemagne":26.21,"Royaume-Uni":9.08,"Italie":4.84,"France":4.83,"Suède":3.7,"Espagne":3.49,"Suisse":2.35,"Norvège":0.77,"Autriche":0.66,"Autres pays":0.34},"oz":"Europe"},"US Tech 100 ESG":{"src":"Amundi ETF (reporting mensuel)","date":"2026-11-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0013412269/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"États-Unis":98.03,"Irlande":1.58,"Autres pays":0.39},"oz":"Amérique du Nord"},"MSCI Water":{"src":"Amundi ETF (reporting mensuel)","date":"2026-11-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/FR0011882364/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"États-Unis":61.48,"Royaume-Uni":8.82,"Japon":4.79,"Suisse":4.21,"Brésil":3.34,"Chine":3.25,"France":2.59,"Suède":2.44,"Allemagne":2.31,"Canada":2.21,"Australie":1.95,"Italie":0.9,"Taïwan":0.73,"Malaisie":0.6,"Autres pays":0.39},"oz":"Autres pays"},"MSCI EMU Small Cap ESG":{"src":"Amundi ETF (reporting mensuel)","date":"2026-11-30","url":"https://www.amundietf.fr/pdfDocuments/monthly-factsheet/LU1598689153/FRA/FRA/INSTITUTIONNEL/ETF","geo":{"France":21.9,"Allemagne":21.65,"Italie":15.79,"Pays-Bas":9.69,"Espagne":9.39,"Belgique":8.82,"Finlande":6.13,"Autriche":4.35,"Irlande":1.3,"Portugal":0.98}},"€STR":{"kind":"Monétaire (hors actions)"},"Bloomberg Commodity":{"kind":"Matières premières (hors actions)"},"WisdomTree Gold and Precious Metals":{"kind":"Or et métaux précieux (hors actions)"},"Indépendance Europe Small":{"src":"Reporting Indépendance AM (portefeuille du fonds, gestion active), repris par PEA.fr","date":"2026-09-30","url":"https://pea.fr/fonds/independance-europe-small-a/","geo":{"France":20.8,"Espagne":12.8,"Italie":9.7,"Grèce":9.0,"Allemagne":7.9,"Autres pays d'Europe":39.8}},"MSCI EM Amérique latine":{"src":"Amundi ETF (page produit)","date":"2026-12-23","url":"https://www.amundietf.fr/fr/particuliers/produits/equity/amundi-pea-amerique-latine-msci-emerging-latin-america-selection-ucits-etf-acc/fr0013412004","geo":{"Brésil":40.02,"Mexique":37.26,"Chili":9.27,"Pérou":8.11,"Colombie":5.33}}}};</script>
@@ -155,12 +189,19 @@ $('relay').value=relay;$('code').value=code;
 
 /* ---- Apparence et navigation ---- */
 document.querySelectorAll('[data-theme-btn]').forEach(b=>b.onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
-  r.dataset.theme=dark?'light':'dark';store.set('cb.theme',r.dataset.theme)});
-function view(v){if(v!=='reglages'&&v!=='portefeuille')v='';$('settings').hidden=v!=='reglages';$('portfolio').hidden=v!=='portefeuille';$('home').hidden=!!v;scrollTo(0,0);
-  if(v==='reglages')renderEtfs();else if(v==='portefeuille')renderPf();else draw()}
+  r.dataset.theme=dark?'light':'dark';store.set('cb.theme',r.dataset.theme);syncTheme()});
+function syncTheme(){const t=document.documentElement.dataset.theme||'';document.querySelectorAll('#themeSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));drawAll()}
+const drawAll=()=>{if(typeof draw==='function'&&!$('home').hidden)draw();if(!$('portfolio').hidden)drawPf()};
+document.querySelectorAll('#themeSeg button').forEach(b=>b.onclick=()=>{const r=document.documentElement;if(b.dataset.t)r.dataset.theme=b.dataset.t;else delete r.dataset.theme;store.set('cb.theme',b.dataset.t||null);syncTheme()});
+const SCREENS={'':'home',portefeuille:'portfolio',etf:'etfpage',reglages:'settings'};let lastTab='';
+function view(v){if(!(v in SCREENS))v='';for(const k in SCREENS)$(SCREENS[k]).hidden=k!==v;scrollTo(0,0);
+  if(v!=='reglages')lastTab=v;
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.dataset.tab===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(v==='etf')renderEtfs();else if(v==='portefeuille')renderPf();else if(v==='reglages')syncTheme();else draw()}
 function go(v){try{history.pushState(null,'','#'+v)}catch{}view(v)}
 addEventListener('popstate',()=>view(location.hash.slice(1)));
-$('open').onclick=()=>go('reglages');$('back').onclick=()=>go('');$('pfBtn').onclick=()=>go('portefeuille');document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>go(''));
+document.querySelectorAll('[data-settings]').forEach(b=>b.onclick=()=>go('reglages'));$('back').onclick=()=>go(lastTab);
+document.querySelectorAll('nav.tabs a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.tab)});
 
 /* ---- Conversion en euros ---- */
 // Livre sterling cotée en pence : GBp vaut 1/100 de GBP
@@ -209,8 +250,8 @@ function render(){
   if(hl&&(!syms.includes(hl)||off.has(hl)))hl=null;
   draw();syncStars();
 }
-const setH=(cls,txt)=>{$('hstat').className='stat '+cls;$('hstat').textContent=txt};
-const okStat=()=>{const e=endDate();setH('',e?`Clôture du ${dfmt(e)}`:'')};
+const setH=(cls,txt)=>{$('hstat').className='sub '+cls;$('hstat').textContent=txt};
+const okStat=()=>{const e=endDate();setH('',e?`Clôture du ${dfmt(e)} · variation en %`:'')};
 
 /* ---- Chargement EODHD, via le relais ---- */
 const isFresh=o=>o&&Date.now()-o.at<FRESH;
@@ -249,8 +290,9 @@ let hover=null,geo=null;
 function el(n,a,txt){const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
 function draw(){
   const svg=$('svg'),W=svg.clientWidth,H=svg.clientHeight;svg.textContent='';geo=null;
-  $('mout').textContent=months===12?'1 an':months+' mois';$('months').value=months;
-  const end=endDate(),start=minusMonths(end,months);
+  document.querySelectorAll('#periods button,#ctab thead th[data-m]').forEach(b=>{const on=+b.dataset.m===months;b.tagName==='BUTTON'?b.setAttribute('aria-pressed',String(on)):b.classList.toggle('on',on)});
+  document.querySelectorAll('#tb tr').forEach(r=>[...r.cells].slice(1).forEach((c,i)=>c.classList.toggle('on',PERIODS[i]===months)));
+  const end=endDate(),start=minusMonths(end,months);$('since').textContent=end?`Variation depuis le ${dfmt(start)}`:'Variation en %';
   const lines=shown().map(s=>{const pts=series(s),b=baseAt(pts,start);
     return b&&{s,v:[[start,0],...pts.filter(p=>p[0]>start).map(p=>[p[0],(p[1]/b[1]-1)*100])]}}).filter(Boolean);
   const msg=$('msg');msg.hidden=!!lines.length;
@@ -266,7 +308,7 @@ function draw(){
   const ticks=[];
   if(months<=2)for(let t=end;t>=start;t-=7*DAY)ticks.unshift(t);
   else{const d=new Date(start);for(let k=1;;k++){const t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+k,1);if(t>end)break;ticks.push(t)}}
-  const every=Math.max(1,Math.ceil(ticks.length*64/(W-LX-R)));
+  const every=Math.max(1,Math.ceil(ticks.length*68/(W-LX-R)));
   ticks.forEach((t,i)=>{if(i%every)return;const X=x(t);svg.append(el('text',{x:Math.min(X,W),y:H-6,'text-anchor':X>W-28?'end':X<LX+20?'start':'middle'},new Date(t).toLocaleDateString('fr-FR',months<=2?{day:'numeric',month:'short',timeZone:'UTC'}:{month:'short',year:'2-digit',timeZone:'UTC'})))});
   [...lines].sort((a,b)=>(a.s===hl)-(b.s===hl)).forEach(l=>svg.append(el('path',{d:l.v.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join(''),fill:'none',style:`stroke:${col(l.s)}`,...(dash(l.s)?{'stroke-dasharray':dash(l.s)}:{}),'stroke-width':l.s===hl?3.5:2,'stroke-opacity':hl&&l.s!==hl?.2:1,'stroke-linejoin':'round','stroke-linecap':'round'})));
   const layer=el('g',{});svg.append(layer);
@@ -291,7 +333,8 @@ const point=e=>{if(!geo)return;const px=e.clientX-$('svg').getBoundingClientRect
 ['pointerleave','pointercancel','blur'].forEach(n=>$('svg').addEventListener(n,hideTip));
 $('svg').addEventListener('keydown',e=>{if(!geo||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();
   const D=geo.dates;showTip(hover==null?D[D.length-1]:D[Math.max(0,Math.min(D.length-1,D.indexOf(hover)+(e.key==='ArrowLeft'?-1:1)))])});
-$('months').addEventListener('input',e=>{months=+e.target.value;store.set('cb.months',months);hideTip();draw()});
+if(![1,3,6,12].includes(months))months=12;
+document.querySelectorAll('#periods button').forEach(b=>b.onclick=()=>{months=+b.dataset.m;store.set('cb.months',months);hideTip();draw()});
 
 /* ---- Ajout et recherche par code ISIN ---- */
 function addSym(s){if(syms.includes(s))return false;syms.push(s);store.set(SYMS_KEY,syms);render();loadHist();return true}
@@ -333,7 +376,7 @@ $('keyForm').addEventListener('submit',e=>{e.preventDefault();
   let u;try{u=new URL($('relay').value.trim())}catch{}
   if(u?.protocol!=='https:'){$('relay').setCustomValidity('Adresse en https attendue.');$('relay').reportValidity();return}
   relay=u.origin;code=$('code').value.trim();$('relay').value=relay;store.set('cb.relay',relay);store.set('cb.code',code);
-  for(const k in failed)delete failed[k];go('');loadHist()});
+  for(const k in failed)delete failed[k];go(lastTab);loadHist()});
 $('relay').addEventListener('input',()=>$('relay').setCustomValidity(''))
 
 /* ==== Portefeuille et base des ETF ==== */
@@ -469,15 +512,24 @@ function etfHtml(e){
     <h3>Répartition par pays</h3>${geoHtml(e)}
   </div></details>`;
 }
+let etfFilter=store.get('cb.etfFilter','suivis');
+const FL={suivis:'Suivis',detenus:'Détenus',tous:'Tous'};
 function renderEtfs(){
-  const q=fold($('sym').value.trim()),L=etfList().filter(e=>!q||fold([e.name,e.isin,e.code,e.sym,e.idx].join(' ')).includes(q));
+  const all=etfList(),cnt={suivis:all.filter(isFav).length,detenus:all.filter(held).length,tous:all.length};
+  document.querySelectorAll('#chips button').forEach(b=>{b.textContent=`${FL[b.dataset.f]} ${cnt[b.dataset.f]}`;b.setAttribute('aria-pressed',String(b.dataset.f===etfFilter))});
+  const raw=$('sym').value.trim(),q=fold(raw);
+  // Une recherche porte sur toute la liste, quel que soit le filtre
+  let L=all.filter(e=>!q||fold([e.name,e.isin,e.code,e.sym,e.idx].join(' ')).includes(q));
+  if(!q&&etfFilter==='suivis')L=L.filter(isFav);else if(!q&&etfFilter==='detenus')L=L.filter(held);
   const fav=L.filter(isFav).sort((a,b)=>held(b)-held(a)),rest=L.filter(e=>!isFav(e));
-  const g=(t,a)=>a.length?`<p class="grp">${t} (${a.length})</p>`+a.map(etfHtml).join(''):'';
-  $('etfs').innerHTML=g('Dans les cours',fav)+g(fav.length?'Autres ETF de la base':'ETF de la base',rest)||
-    `<p class="hint">Aucune valeur ne correspond. Appuyez sur Entrée pour chercher « ${esc($('sym').value.trim())} » chez EODHD et l'ajouter.</p>`;
+  const g=(t,a)=>a.length?(t?`<p class="grp">${t}</p>`:'')+a.map(etfHtml).join(''):'';
+  const html=!q&&etfFilter!=='tous'?L.sort((a,b)=>held(b)-held(a)).map(etfHtml).join(''):g(rest.length&&fav.length?'Dans les cours':'',fav)+g(fav.length?'Autres ETF de la base':'',rest);
+  $('etfs').innerHTML=html||(q?`<p class="hint">Aucune valeur ne correspond. Appuyez sur Entrée pour chercher « ${esc(raw)} » chez EODHD et l'ajouter.</p>`
+    :`<p class="hint">${etfFilter==='suivis'?'Aucune valeur suivie : touchez l\u2019étoile d\u2019un ETF dans « Tous ».':'Aucun ETF détenu : ouvrez un ETF et saisissez votre position de départ.'}</p>`);
 }
+document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{etfFilter=b.dataset.f;store.set('cb.etfFilter',etfFilter);renderEtfs()});
 // Après un chargement de cours : rafraîchit la liste, sauf pendant une saisie
-function syncStars(){if(!$('settings').hidden&&!$('etfs').contains(document.activeElement))renderEtfs()}
+function syncStars(){if(!$('etfpage').hidden&&!$('etfs').contains(document.activeElement))renderEtfs()}
 $('sym').addEventListener('input',()=>{$('found').hidden=true;renderEtfs()});
 $('etfs').addEventListener('toggle',ev=>{const d=ev.target;if(d.matches&&d.matches('details.etf'))d.open?openSet.add(d.dataset.id):openSet.delete(d.dataset.id)},true);
 $('etfs').addEventListener('click',ev=>{
@@ -516,14 +568,14 @@ function renderPf(){
   const B=all.filter(b=>!b.err),bad=all.filter(b=>b.err);
   const warn=[];
   if(bad.length)warn.push(`Non compté pour l'instant : ${bad.map(b=>esc(b.e.name)+' ('+esc(b.err)+')').join(', ')}.`);
-  if(!B.length){$('kpis').innerHTML='';$('ptab').innerHTML='';$('zones').innerHTML=$('countries').innerHTML='';$('pleg').innerHTML='';$('psvg').textContent='';
+  if(!B.length){$('kpis').innerHTML='<p class="cap">Valeur indisponible pour l\u2019instant.</p>';$('ptab').innerHTML='';$('zones').innerHTML=$('countries').innerHTML='';$('pleg').innerHTML='';$('psvg').textContent='';
     $('pWarn').innerHTML=warn.map(w=>`<p class="warn">${w}</p>`).join('');return}
   const P=PF=perfOf(B),lab=P.short?'depuis le '+dfmt(P.s):'sur 1 an',sg=v=>v==null?'':v>=0?'up':'down',pr=r=>r==null||isNaN(r)?'—':pct(r*100,1)+' %';
   const vals=B.map(b=>({b,v:valueAt(b,P.end)})),total=vals.reduce((a,x)=>a+x.v,0);
-  $('kpis').innerHTML=`<div class="kpi"><span>Valeur au ${esc(dfmt(P.end))}</span><b>${euro(total)}</b></div>
-    <div class="kpi"><span>Votre rendement ${esc(lab)}</span><b class="${P.none?'':sg(P.R)}">${P.none?'—':pr(P.R)}</b><small>${P.none?'':`${P.gain>=0?'Gain':'Perte'} : ${P.gain>=0?'+':'−'}${euro(Math.abs(P.gain))}`}</small></div>
-    <div class="kpi"><span>Performance des ETF ${esc(lab)}</span><b class="${P.none?'':sg(P.twr)}">${P.none?'—':pr(P.twr)}</b><small>Sans l'effet du moment de vos achats</small></div>
-    <div class="kpi"><span>Apports nets ${esc(lab)}</span><b>${P.none?'—':(P.F>=0?'+':'−')+euro(Math.abs(P.F))}</b><small>${P.none?'':'Valeur au '+esc(dfmt(P.s))+' : '+euro(P.Vs)}</small></div>`;
+  $('kpis').innerHTML=`<p class="cap">Valeur au ${esc(dfmt(P.end))}</p><div class="big">${euro(total)}</div>
+    <p class="cap" style="margin-top:4px">${P.none?'':`Apports nets ${esc(lab)} : ${P.F>=0?'+':'−'}${euro(Math.abs(P.F))}`}</p>
+    <div class="kpis"><div class="kpi"><span>Votre rendement ${esc(lab)}</span><b class="${P.none?'':sg(P.R)}">${P.none?'—':pr(P.R)}</b><small>${P.none?'':`${P.gain>=0?'Gain':'Perte'} : ${P.gain>=0?'+':'−'}${euro(Math.abs(P.gain))}`}</small></div>
+    <div class="kpi"><span>Performance des ETF ${esc(lab)}</span><b class="${P.none?'':sg(P.twr)}">${P.none?'—':pr(P.twr)}</b><small>Hors moment de vos achats</small></div></div>`;
   if(P.short&&!P.none)warn.unshift(`Moins d'un an d'opérations : calculs depuis votre première opération (${esc(dfmt(P.s))}).`);
   const neg=B.filter(b=>b.ops.some(x=>sharesAt(b,x.t)<-1e-6)).map(b=>esc(b.e.name));
   if(neg.length)warn.push(`Ventes supérieures aux parts détenues pour : ${neg.join(', ')}. Vérifiez la position de départ.`);
@@ -539,18 +591,27 @@ function renderPf(){
     for(const k in i.geo){const p=i.geo[k]/sum*sh,z=zoneOf(k,i.oz),n=k==='Autres pays'?'Autres pays (non détaillés)':k;geo[n]=(geo[n]||0)+p;zones[z]=(zones[z]||0)+p}});
   if(none>0)zones['Non renseigné']=none;
   $('zones').innerHTML=bars(zones);$('countries').innerHTML=bars(geo,15);
-  $('pleg').innerHTML='<span><i style="--c:var(--ink)"></i>Valeur</span><span><i style="--c:var(--mute)"></i>Apports cumulés</span>';
+  $('pleg').innerHTML='<span><i style="--c:var(--acc)"></i>Valeur</span><span><i style="--c:var(--mute)"></i>Apports cumulés</span>';
   drawPf();
 }
 function drawPf(){
   const svg=$('psvg'),W=svg.clientWidth,H=svg.clientHeight;if(!W||$('portfolio').hidden||!PF||!PF.curve)return;svg.textContent='';
-  const C=PF.curve,t0=C[0][0],t1=Math.max(C[C.length-1][0],t0+DAY),max=Math.max(...C.map(c=>Math.max(c[1],c[2])))*1.06||1;
-  const LX=W<400?44:58,R=6,T=8,B=26,x=t=>LX+(t-t0)/(t1-t0)*(W-LX-R),y=v=>T+(1-v/max)*(H-T-B);
-  const mag=10**Math.floor(Math.log10(max/4)),st=[1,2,2.5,5,10].map(k=>k*mag).find(k=>max/k<=5)||mag*10;
-  for(let v=0;v<=max;v+=st)svg.append(el('line',{x1:LX,x2:W-R,y1:y(v),y2:y(v),stroke:v?'var(--rule)':'var(--mute)'}),el('text',{x:LX-8,y:y(v)+4,'text-anchor':'end'},v>=1e3?Math.round(v/1e3)+' k€':Math.round(v)+' €'));
+  const C=PF.curve,t0=C[0][0],t1=Math.max(C[C.length-1][0],t0+DAY),span=t1-t0;
+  // Échelle verticale serrée sur les valeurs, graduée en pas ronds
+  const all=C.flatMap(c=>[c[1],c[2]]),lo0=Math.min(...all),hi0=Math.max(...all),raw=((hi0-lo0)||hi0*.1||1)/4,mag=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=raw);
+  const lo=Math.max(0,Math.floor(lo0/st)*st),hi=Math.max(Math.ceil(hi0/st)*st,lo+st);
+  const kf=v=>v>=1e3?(v/1e3).toLocaleString('fr-FR',{maximumFractionDigits:st<1e3?1:0})+' k€':Math.round(v)+' €';
+  const LX=W<400?54:64,R=8,T=10,B=26,x=t=>LX+(t-t0)/span*(W-LX-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  for(let k=0;k<=Math.round((hi-lo)/st);k++){const v=lo+k*st;svg.append(el('line',{x1:LX,x2:W-R,y1:y(v),y2:y(v),stroke:k?'var(--rule)':'var(--mute)'}),el('text',{x:LX-8,y:y(v)+4,'text-anchor':'end'},kf(v)))}
+  const ticks=[],short=span<=62*DAY;
+  if(short)for(let t=t1;t>=t0;t-=7*DAY)ticks.unshift(t);
+  else{const d=new Date(t0);for(let k=1;;k++){const t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+k,1);if(t>t1)break;ticks.push(t)}}
+  const every=Math.max(1,Math.ceil(ticks.length*68/(W-LX-R)));
+  ticks.forEach((t,i)=>{if(i%every)return;const X=x(t);svg.append(el('line',{x1:X,x2:X,y1:T,y2:H-B,stroke:'var(--rule)','stroke-dasharray':'2 4'}),
+    el('text',{x:X,y:H-6,'text-anchor':X>W-24?'end':X<LX+18?'start':'middle'},new Date(t).toLocaleDateString('fr-FR',short?{day:'numeric',month:'short',timeZone:'UTC'}:{month:'short',year:'2-digit',timeZone:'UTC'})))});
   const line=(k,attrs)=>svg.append(el('path',{d:C.map((c,i)=>(i?'L':'M')+x(c[0]).toFixed(1)+' '+y(c[k]).toFixed(1)).join(''),fill:'none','stroke-linejoin':'round',...attrs}));
-  line(2,{stroke:'var(--mute)','stroke-width':1.5,'stroke-dasharray':'4 4'});line(1,{stroke:'var(--ink)','stroke-width':2.5});
-  [t0,C[C.length-1][0]].forEach((t,i)=>svg.append(el('text',{x:x(t),y:H-6,'text-anchor':i?'end':'start'},dfmt(t))));
+  line(2,{stroke:'var(--mute)','stroke-width':1.5,'stroke-dasharray':'4 4'});line(1,{stroke:'var(--acc)','stroke-width':2.5});
+  $('pcap').textContent=`Valeur du ${dfmt(t0)} au ${dfmt(C[C.length-1][0])}`;
   svg.setAttribute('aria-label',`Valeur du portefeuille du ${dfmt(t0)} au ${dfmt(C[C.length-1][0])} : de ${euro(C[0][1])} à ${euro(C[C.length-1][1])}`);
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
@@ -562,6 +623,7 @@ $('exportBtn').onclick=()=>{
   const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=`portefeuille-${today()}.json`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
   $('ioMsg').textContent='Fichier exporté.';
 };
+$('importBtn').onclick=()=>$('importFile').click();
 $('importFile').addEventListener('change',async ev=>{
   const f=ev.target.files[0];if(!f)return;
   try{const j=JSON.parse(await f.text()),okd=d=>/^\d{4}-\d\d-\d\d$/.test(d),n={};
