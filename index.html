@@ -19,7 +19,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#5c636b,#8f9b9d);--rule:light-dark(#e3e6e8,#22302f);--field:light-dark(#f4f6f6,#162124);--up:light-dark(#0a7a3d,#3fcf7f);--down:light-dark(#b42318,#ff6b5e);
 --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;--s9:light-dark(#0e9aa7,#25b5c2);--s10:light-dark(#8d6e63,#a1887f);--s11:light-dark(#5c6bc0,#8c9ae0);--s12:light-dark(#9e9d24,#c0ca33);min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif}
 main{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 24px 32px}
@@ -184,16 +184,19 @@ const baseAt=(pts,t)=>at(pts,t)||(pts.length&&pts[0][0]-t<=10*DAY?pts[0]:null);
 function change(s,m){const pts=series(s);if(!pts.length)return null;const b=baseAt(pts,minusMonths(endDate(),m));return b?(pts[pts.length-1][1]/b[1]-1)*100:null}
 
 /* ---- Tableau et réglages ---- */
-// Une couleur par cours, conservée tant qu'il reste dans la liste (8 au maximum)
-function assignSlots(){for(const s in slots)if(!syms.includes(s))delete slots[s];
-  syms.forEach(s=>{if(slots[s])return;const used=new Set(Object.values(slots));for(let i=1;i<=8;i++)if(!used.has(i)){slots[s]=i;break}})}
-const col=s=>`var(--s${slots[s]})`;
+// Une couleur par valeur affichée, conservée tant qu'elle reste affichée ; au-delà de 12 valeurs, les couleurs reviennent en pointillé
+const shown=()=>syms.filter(s=>!off.has(s));
+function assignSlots(){const v=shown();for(const s in slots)if(!v.includes(s))delete slots[s];
+  v.forEach(s=>{if(slots[s])return;const used=new Set(Object.values(slots));let i=1;while(used.has(i))i++;slots[s]=i})}
+const col=s=>`var(--s${(slots[s]-1)%12+1})`,dash=s=>slots[s]>12?'6 4':null;
 function highlight(s){if(!slots[s])return;hl=hl===s?null:s;off.delete(s);store.set('cb.off',[...off]);store.set('cb.hl',hl);render()}
 function render(){
   convert();assignSlots();
   const T=$('tb'),focus=document.activeElement?.dataset?.l;T.textContent='';
-  syms.forEach(s=>{
-    const r=mk('tr',(off.has(s)||!slots[s]?'off ':'')+(hl===s?'hl':'')),th=mk('th'),b=mk('button','val'),i=mk('i'),n=mk('span'),pts=series(s);th.scope='row';
+  const vis=shown();
+  if(!vis.length&&syms.length){const r=mk('tr'),td=mk('td','',"Toutes les valeurs sont masquées : cochez « Afficher dans les cours » dans les réglages.");td.colSpan=1+PERIODS.length;td.style.textAlign='left';td.style.color='var(--mute)';r.append(td);T.append(r)}
+  vis.forEach(s=>{
+    const r=mk('tr',hl===s?'hl':''),th=mk('th'),b=mk('button','val'),i=mk('i'),n=mk('span'),pts=series(s);th.scope='row';
     b.type='button';b.dataset.l=s;b.title=nameOf(s);b.setAttribute('aria-pressed',String(hl===s));b.setAttribute('aria-label',nameOf(s)+' : mettre sa courbe en avant');
     if(slots[s])i.style.setProperty('--c',col(s));
     const native=hist[s]&&!hist[s].cur;
@@ -203,7 +206,7 @@ function render(){
     PERIODS.forEach(m=>{const v=change(s,m);r.append(mk('td',v==null?'':v>=0?'up':'down',pct(v,1)))});
     T.append(r);if(focus===s)b.focus();
   });
-  if(hl&&!syms.includes(hl))hl=null;
+  if(hl&&(!syms.includes(hl)||off.has(hl)))hl=null;
   draw();syncStars();
 }
 const setH=(cls,txt)=>{$('hstat').className='stat '+cls;$('hstat').textContent=txt};
@@ -248,10 +251,10 @@ function draw(){
   const svg=$('svg'),W=svg.clientWidth,H=svg.clientHeight;svg.textContent='';geo=null;
   $('mout').textContent=months===12?'1 an':months+' mois';$('months').value=months;
   const end=endDate(),start=minusMonths(end,months);
-  const lines=syms.filter(s=>slots[s]&&!off.has(s)).map(s=>{const pts=series(s),b=baseAt(pts,start);
+  const lines=shown().map(s=>{const pts=series(s),b=baseAt(pts,start);
     return b&&{s,v:[[start,0],...pts.filter(p=>p[0]>start).map(p=>[p[0],(p[1]/b[1]-1)*100])]}}).filter(Boolean);
   const msg=$('msg');msg.hidden=!!lines.length;
-  if(!lines.length){msg.textContent=!end?(relay&&code?'En attente des cours…':''):syms.some(s=>slots[s]&&!off.has(s))?'Pas d\'historique pour les cours choisis.':'Toutes les courbes sont masquées dans les réglages.';$('tip').hidden=true;hover=null;return}
+  if(!lines.length){msg.textContent=!end?(relay&&code?'En attente des cours…':''):shown().length?'Pas d\'historique pour les cours choisis.':'Toutes les valeurs sont masquées dans les réglages.';$('tip').hidden=true;hover=null;return}
   if(!W)return;
   svg.setAttribute('aria-label',`Variation en % depuis le ${dfmt(start)} : `+lines.map(l=>label(l.s)+' '+pct(l.v[l.v.length-1][1])+' %').join(', '));
   const R=6,LX=46,T=8,B=26;
@@ -265,7 +268,7 @@ function draw(){
   else{const d=new Date(start);for(let k=1;;k++){const t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+k,1);if(t>end)break;ticks.push(t)}}
   const every=Math.max(1,Math.ceil(ticks.length*64/(W-LX-R)));
   ticks.forEach((t,i)=>{if(i%every)return;const X=x(t);svg.append(el('text',{x:Math.min(X,W),y:H-6,'text-anchor':X>W-28?'end':X<LX+20?'start':'middle'},new Date(t).toLocaleDateString('fr-FR',months<=2?{day:'numeric',month:'short',timeZone:'UTC'}:{month:'short',year:'2-digit',timeZone:'UTC'})))});
-  [...lines].sort((a,b)=>(a.s===hl)-(b.s===hl)).forEach(l=>svg.append(el('path',{d:l.v.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join(''),fill:'none',style:`stroke:${col(l.s)}`,'stroke-width':l.s===hl?3.5:2,'stroke-opacity':hl&&l.s!==hl?.2:1,'stroke-linejoin':'round','stroke-linecap':'round'})));
+  [...lines].sort((a,b)=>(a.s===hl)-(b.s===hl)).forEach(l=>svg.append(el('path',{d:l.v.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join(''),fill:'none',style:`stroke:${col(l.s)}`,...(dash(l.s)?{'stroke-dasharray':dash(l.s)}:{}),'stroke-width':l.s===hl?3.5:2,'stroke-opacity':hl&&l.s!==hl?.2:1,'stroke-linejoin':'round','stroke-linecap':'round'})));
   const layer=el('g',{});svg.append(layer);
   geo={lines,x,y,W,H,T,B,layer,dates:[...new Set(lines.flatMap(l=>l.v.map(p=>p[0])))].sort((a,b)=>a-b)};
   if(hover!=null)showTip(hover);
@@ -454,7 +457,7 @@ function etfHtml(e){
     <button type="button" class="star" data-act="fav" aria-pressed="${f}" aria-label="${h?'Détenu : toujours affiché dans les cours':f?'Retirer des cours':'Afficher dans les cours'}"${h?' aria-disabled="true"':''}>${f?'★':'☆'}</button>
     <span class="n">${esc(e.name)}${e.lev?'<span class="tag">x2</span>':''}${e.extra?'<span class="tag">hors base</span>':''}${e.fund?'<span class="tag">fonds</span>':''}<small>${esc([e.isin,s||e.code,e.idx].filter(Boolean).join(' · '))}</small></span><span class="v">${val!=null?euro(val):h?'…':''}</span></summary>
   <div class="eb">
-    ${f&&slots[s]?`<label class="chk"><input type="checkbox" data-act="curve"${off.has(s)?'':' checked'}> Courbe dans le graphique des cours</label>`:''}
+    ${f?`<label class="chk"><input type="checkbox" data-act="curve"${off.has(s)?'':' checked'}> Afficher dans les cours (tableau et courbe)</label>`:''}
     <h3>Mes opérations</h3>
     ${rows?`<table class="mini"><tbody>${rows}</tbody></table>`:'<p class="hint" style="margin:0">Aucune opération. Commencez par votre position de départ : ce que vous déteniez à une date.</p>'}
     <div class="add"><input type="date" data-f="d" value="${today()}" max="${today()}" aria-label="Date de l'opération">
